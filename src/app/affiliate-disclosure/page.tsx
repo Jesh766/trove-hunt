@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Affiliate Disclosure",
-  description: `Amazon Associates affiliate disclosure for ${siteConfig.name}.`,
+  description: `Affiliate and outbound link disclosure for ${siteConfig.name}.`,
 };
 
 export default function AffiliateDisclosurePage() {
@@ -24,28 +24,28 @@ export default function AffiliateDisclosurePage() {
         </h1>
 
         <div className="rounded-2xl border border-hairline bg-surface p-6">
-          <p className="text-base font-medium text-ink">
-            &ldquo;{siteConfig.affiliate.disclosureShort}&rdquo;
+          <p className="text-base font-medium text-ink leading-relaxed">
+            {siteConfig.affiliate.disclosureShort}
           </p>
         </div>
 
         <div className="space-y-4 text-sm sm:text-base text-ink-secondary leading-relaxed">
           <p>
-            {siteConfig.name} participates in the Amazon Associates Program, an
-            affiliate advertising programme designed to provide a means for sites
-            to earn advertising fees by advertising and linking to Amazon.in
-            (and international Amazon storefronts as we expand).
+            {siteConfig.name} is a product discovery and buying-guide website
+            for shoppers in India. Participation in the Amazon Associates India
+            affiliate program is planned for the future, and this disclosure
+            will be updated accordingly once affiliate links are active.
           </p>
           <p>
-            When you click an outbound product link marked &ldquo;View on
-            Amazon&rdquo; and make a qualifying purchase, we may earn a small
-            commission at zero additional cost to you.
+            At present, outbound links labelled &ldquo;View on Amazon.in&rdquo;
+            are standard, non-affiliate links that take you directly to the
+            corresponding product page on Amazon.in.
           </p>
           <p>
-            Product prices, discounts, and availability are dynamic on Amazon
-            and can change at any time. We only display INR pricing on{" "}
-            {siteConfig.name} when it has been explicitly verified; otherwise, we
-            direct you to Amazon.in to view the live price.
+            Product prices, discounts, and stock availability on Amazon.in can
+            change at any time. {siteConfig.name} does not invent prices or
+            ratings and encourages visitors to check live product details
+            directly on Amazon.in before purchasing.
           </p>
         </div>
       </main>

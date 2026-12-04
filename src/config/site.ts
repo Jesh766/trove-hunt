@@ -5,10 +5,10 @@ const rawTrackingId = (process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG || "").trim(
 export const siteConfig = {
   name: "Trove Hunt",
   wordmark: "trove hunt.",
-  tagline: "Curated Amazon.in Product Discovery",
+  tagline: "Curated Product Discovery & Guides for India",
   description:
-    "Discover curated Amazon India products, clever gadgets, and everyday essentials worth exploring.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://trovehunt.in",
+    "Discover everyday gadgets, desk setup essentials, and practical buying guides curated for shoppers in India.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://trovehunt.vercel.app",
   locale: "en_IN",
   country: "India",
   currency: "INR",
@@ -17,9 +17,10 @@ export const siteConfig = {
     marketplace: "Amazon.in",
     marketplaceUrl: "https://www.amazon.in/",
     associatesPortal: "https://affiliate-program.amazon.in/",
-    disclosureShort: "As an Amazon Associate I earn from qualifying purchases.",
+    disclosureShort:
+      "Affiliate links (including Amazon Associates India) are planned for the future. Outbound product links currently go directly to Amazon.in as standard non-affiliate links.",
     disclosureBanner:
-      "Curated for India · Transparent Amazon.in product discovery with zero fake pricing.",
+      "Curated for India · Affiliate links are planned for the future — links currently go directly to Amazon.in.",
     trackingId: rawTrackingId,
     isTrackingConfigured:
       rawTrackingId.length > 0 &&
@@ -27,13 +28,13 @@ export const siteConfig = {
       !rawTrackingId.includes("placeholder"),
   },
   contact: {
-    email: "hello@trovehunt.in",
-    location: "Bengaluru, India",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@example.com",
+    location: "India",
   },
   navLinks: [
     { label: "Discover", href: "/discover" },
+    { label: "Guides", href: "/guides" },
     { label: "Trending", href: "/discover?filter=trending" },
-    { label: "Viral Finds", href: "/category/viral-products" },
     { label: "Desk Setup", href: "/category/desk-setup" },
     { label: "Budget Finds", href: "/category/budget-finds" },
     { label: "About", href: "/about" },
@@ -41,16 +42,15 @@ export const siteConfig = {
   footerLinks: {
     explore: [
       { label: "All Discoveries", href: "/discover" },
+      { label: "Buying Guides", href: "/guides" },
       { label: "Trending Gadgets", href: "/category/trending-gadgets" },
       { label: "Viral Products", href: "/category/viral-products" },
       { label: "Desk Setup", href: "/category/desk-setup" },
       { label: "Home & Kitchen", href: "/category/home-kitchen" },
-      { label: "Budget Finds", href: "/category/budget-finds" },
     ],
     company: [
       { label: "About Trove Hunt", href: "/about" },
       { label: "Contact Us", href: "/contact" },
-      { label: "Admin Studio", href: "/admin" },
     ],
     legal: [
       { label: "Affiliate Disclosure", href: "/affiliate-disclosure" },
@@ -60,13 +60,9 @@ export const siteConfig = {
   },
 } as const;
 
-/**
- * Returns a configured affiliate URL ONLY when either:
- * 1) The product has an explicit verified affiliateUrl stored, OR
- * 2) A valid NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG is configured in the environment.
- * Never claims a plain Amazon product URL is an affiliate link.
- */
-export function resolveAffiliateUrl(product: Pick<Product, "amazonProductUrl" | "affiliateUrl">): string | null {
+export function resolveAffiliateUrl(
+  product: Pick<Product, "amazonProductUrl" | "affiliateUrl">
+): string | null {
   if (product.affiliateUrl && product.affiliateUrl.trim().length > 0) {
     return product.affiliateUrl.trim();
   }

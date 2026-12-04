@@ -30,9 +30,9 @@ export default function TermsPage() {
               1. Discovery Platform Only
             </h2>
             <p>
-              {siteConfig.name} curates and describes products available on
-              third-party retailers such as Amazon.in. We do not sell products
-              directly, process payments, or fulfill orders.
+              {siteConfig.name} curates product listings and buying guides for
+              informational purposes. We do not sell products directly, process
+              payments, or fulfill orders.
             </p>
           </section>
 
@@ -41,15 +41,16 @@ export default function TermsPage() {
               2. Accuracy &amp; Pricing
             </h2>
             <p>
-              While we strive to keep product notes accurate and up to date,
-              specifications, availability, and pricing are determined solely by
-              Amazon and its sellers at the time of purchase.
+              While we aim to keep product descriptions and guides helpful and
+              accurate, product specifications, availability, and pricing are
+              determined solely by Amazon.in and its sellers at the time of
+              purchase.
             </p>
           </section>
 
           <section className="space-y-2">
             <h2 className="text-lg font-semibold text-ink">
-              3. Affiliate Relationship
+              3. Outbound &amp; Planned Affiliate Links
             </h2>
             <p>{siteConfig.affiliate.disclosureShort}</p>
           </section>

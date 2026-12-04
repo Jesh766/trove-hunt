@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `Learn how ${siteConfig.name} curates trending, viral, and everyday products for India.`,
+  description: `Learn about ${siteConfig.name}, our curated product discovery catalogue, and buying guides for shoppers in India.`,
 };
 
 export default function AboutPage() {
@@ -16,52 +16,96 @@ export default function AboutPage() {
       <AnnouncementBar />
       <Navbar />
 
-      <main className="flex-1 mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-8">
+      <main className="flex-1 mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-10">
         <div className="space-y-3">
           <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
             About {siteConfig.name}
           </span>
           <h1 className="font-serif text-4xl sm:text-5xl text-ink tracking-tight">
-            Curating the internet&apos;s most useful finds for India.
+            Practical product discovery and buying guides for India.
           </h1>
         </div>
 
-        <div className="space-y-5 text-base text-ink-secondary leading-relaxed">
-          <p>
-            {siteConfig.name} is an independent product discovery catalogue built
-            for people who love finding clever, well-designed everyday objects
-            without spending hours sifting through repetitive marketplace
-            listings.
-          </p>
-          <p>
-            We focus on eight core categories — from desk setups and compact
-            gadgets to kitchen rituals and budget-friendly upgrades — highlighting
-            what makes each product stand out alongside honest trade-offs to
-            keep in mind.
-          </p>
-          <p>
-            We do not process payments, hold inventory, or handle shipping. When
-            something catches your eye, clicking{" "}
-            <strong className="text-ink">View on Amazon</strong> takes you
-            directly to Amazon.in to check live pricing, availability, and
-            verified buyer reviews.
-          </p>
+        <div className="space-y-6 text-base text-ink-secondary leading-relaxed">
+          <section className="space-y-2">
+            <h2 className="text-lg font-semibold text-ink">What We Do</h2>
+            <p>
+              {siteConfig.name} is an independent product discovery website and
+              editorial guide library focused on everyday gear available to
+              shoppers in India. Our goal is to make it easier to browse useful
+              gadgets, workspace accessories, kitchen tools, and personal care
+              items without sifting through cluttered marketplace pages.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-semibold text-ink">
+              How Our Catalogue Is Organized
+            </h2>
+            <p>
+              Products on {siteConfig.name} are grouped into eight focused
+              categories—including Desk Setup, Trending Gadgets, Tech
+              Accessories, Home &amp; Kitchen, Lifestyle Finds, Personal Care,
+              Budget Finds, and Viral Products. Alongside product listings, our{" "}
+              <Link
+                href="/guides"
+                className="text-ink underline underline-offset-4 hover:text-accent"
+              >
+                Buying Guides
+              </Link>{" "}
+              explain key features and practical trade-offs to consider before
+              purchasing.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-semibold text-ink">
+              No Direct Sales or Checkout
+            </h2>
+            <p>
+              {siteConfig.name} does not sell products directly, hold inventory,
+              process payments, or handle shipping. Clicking{" "}
+              <strong className="text-ink">View on Amazon.in</strong> takes you
+              directly to the product listing on Amazon.in so you can check
+              current pricing, seller details, delivery estimates, and customer
+              reviews firsthand.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-semibold text-ink">
+              Editorial Standards &amp; Accuracy
+            </h2>
+            <p>
+              We do not invent prices, discounts, ratings, or review counts.
+              When live pricing or availability is not displayed on{" "}
+              {siteConfig.name}, visitors are directed to Amazon.in for the
+              latest information.
+            </p>
+          </section>
         </div>
 
         <div className="rounded-2xl border border-hairline bg-surface p-6 space-y-2">
           <h2 className="text-sm font-semibold text-ink">
-            Affiliate Transparency
+            Planned Affiliate Program Participation
           </h2>
-          <p className="text-sm text-ink-secondary">
-            {siteConfig.affiliate.disclosureShort} This never influences what we
-            feature or how we describe pros and cons.
+          <p className="text-sm text-ink-secondary leading-relaxed">
+            {siteConfig.affiliate.disclosureShort}
           </p>
-          <Link
-            href="/affiliate-disclosure"
-            className="inline-block text-xs font-semibold text-accent hover:underline pt-1"
-          >
-            Read full Affiliate Disclosure →
-          </Link>
+          <div className="pt-1 flex flex-wrap gap-4 text-xs font-semibold">
+            <Link
+              href="/affiliate-disclosure"
+              className="text-accent hover:underline"
+            >
+              Read Affiliate Disclosure →
+            </Link>
+            <Link
+              href="/contact"
+              className="text-ink hover:text-accent transition-colors"
+            >
+              Contact Us →
+            </Link>
+          </div>
         </div>
       </main>
 

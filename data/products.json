@@ -36,8 +36,8 @@
     "isPopularThisWeek": true,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T10:00:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-02",
@@ -76,8 +76,8 @@
     "isPopularThisWeek": true,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T09:50:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-03",
@@ -116,8 +116,8 @@
     "isPopularThisWeek": true,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T09:40:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-04",
@@ -156,8 +156,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": true,
     "dateAdded": "2026-12-04T09:30:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-05",
@@ -196,8 +196,8 @@
     "isPopularThisWeek": true,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T09:20:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-06",
@@ -236,8 +236,8 @@
     "isPopularThisWeek": true,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T09:10:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-07",
@@ -276,8 +276,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T09:00:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-08",
@@ -316,8 +316,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": true,
     "dateAdded": "2026-12-04T08:50:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-09",
@@ -355,8 +355,8 @@
     "isPopularThisWeek": true,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T08:40:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-10",
@@ -394,8 +394,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T08:30:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-11",
@@ -434,8 +434,8 @@
     "isPopularThisWeek": true,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T08:20:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-12",
@@ -473,8 +473,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T08:10:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-13",
@@ -512,8 +512,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T08:00:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-14",
@@ -552,8 +552,8 @@
     "isPopularThisWeek": true,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T07:50:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-15",
@@ -592,8 +592,8 @@
     "isPopularThisWeek": true,
     "isBudgetFind": true,
     "dateAdded": "2026-12-04T07:40:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-16",
@@ -632,8 +632,8 @@
     "isPopularThisWeek": true,
     "isBudgetFind": true,
     "dateAdded": "2026-12-04T07:30:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-17",
@@ -672,8 +672,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": true,
     "dateAdded": "2026-12-04T07:20:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-18",
@@ -711,8 +711,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T07:10:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-19",
@@ -750,8 +750,8 @@
     "isPopularThisWeek": true,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T07:00:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-20",
@@ -789,8 +789,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": true,
     "dateAdded": "2026-12-04T06:50:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-21",
@@ -828,8 +828,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": true,
     "dateAdded": "2026-12-04T06:40:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-22",
@@ -867,8 +867,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T06:30:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-23",
@@ -907,8 +907,8 @@
     "isPopularThisWeek": true,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T06:20:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-24",
@@ -946,8 +946,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T06:10:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-25",
@@ -985,8 +985,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T06:00:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-26",
@@ -1024,8 +1024,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T05:50:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-27",
@@ -1063,8 +1063,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T05:40:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-28",
@@ -1102,8 +1102,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T05:30:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-29",
@@ -1141,8 +1141,8 @@
     "isPopularThisWeek": false,
     "isBudgetFind": true,
     "dateAdded": "2026-12-04T05:20:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   },
   {
     "id": "prod-amz-30",
@@ -1181,7 +1181,7 @@
     "isPopularThisWeek": false,
     "isBudgetFind": true,
     "dateAdded": "2026-12-04T05:10:00.000Z",
-    "lastVerified": "2026-12-04T16:50:00.000Z",
-    "verificationStatus": "partial"
+    "lastVerified": null,
+    "verificationStatus": "unverified"
   }
 ]

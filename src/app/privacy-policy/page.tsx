@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -24,41 +25,82 @@ export default function PrivacyPolicyPage() {
         </h1>
         <p className="text-xs text-ink-muted">Last updated: December 2026</p>
 
-        <div className="space-y-5 text-sm sm:text-base text-ink-secondary leading-relaxed">
+        <div className="space-y-6 text-sm sm:text-base text-ink-secondary leading-relaxed">
           <section className="space-y-2">
-            <h2 className="text-lg font-semibold text-ink">
-              1. Information We Collect
-            </h2>
+            <h2 className="text-lg font-semibold text-ink">1. Overview</h2>
             <p>
-              {siteConfig.name} is a product discovery website. You can browse
-              the entire catalogue without creating an account. If you choose to
-              subscribe to our newsletter or contact us, we only collect the
-              email address or message details you voluntarily provide.
+              {siteConfig.name} ({siteConfig.url}) is an informational product
+              discovery and buying-guide website. We respect your privacy and
+              keep data collection minimal. You can browse all product pages,
+              categories, and buying guides without creating an account or
+              signing in.
             </p>
           </section>
 
           <section className="space-y-2">
             <h2 className="text-lg font-semibold text-ink">
-              2. Affiliate Links &amp; Third-Party Sites
+              2. Information We Collect
             </h2>
             <p>
-              When you click &ldquo;View on Amazon&rdquo;, you leave{" "}
-              {siteConfig.name} and visit Amazon.in. Amazon may use cookies or
-              tracking technologies according to its own Privacy Notice to
-              attribute qualifying affiliate referrals.
+              We do not require user registration, and we do not process
+              payments or collect billing, shipping, or financial information.
+              If you contact us directly via email, we only receive the email
+              address and message details you choose to send so we can respond
+              to your inquiry.
             </p>
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-lg font-semibold text-ink">3. Contact</h2>
+            <h2 className="text-lg font-semibold text-ink">
+              3. Server Logs &amp; Essential Cookies
+            </h2>
             <p>
-              For privacy questions or data removal requests, email us at{" "}
+              Like most websites hosted on modern cloud infrastructure, standard
+              technical request metadata (such as IP address, browser user
+              agent, and requested URLs) may be processed temporarily by our
+              hosting provider for security, reliability, and diagnostics. Public
+              visitors do not receive advertising or tracking cookies from{" "}
+              {siteConfig.name}; session cookies are used strictly for
+              authenticated site administration.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-semibold text-ink">
+              4. Outbound Links to Amazon.in &amp; Planned Affiliate Links
+            </h2>
+            <p>
+              Clicking &ldquo;View on Amazon.in&rdquo; directs you to
+              Amazon.in, which operates under its own Privacy Notice and cookie
+              policies. Affiliate links (including Amazon Associates India) are
+              planned for the future; if enabled, third-party retailers may use
+              cookies to attribute referrals in accordance with their own
+              privacy policies.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-semibold text-ink">
+              5. Your Choices &amp; Contact
+            </h2>
+            <p>
+              You can control or block cookies through your browser settings at
+              any time. If you have questions about this Privacy Policy or wish
+              to request deletion of any correspondence you sent us, please
+              contact us at{" "}
               <a
                 href={`mailto:${siteConfig.contact.email}`}
                 className="text-accent underline underline-offset-4"
               >
                 {siteConfig.contact.email}
-              </a>
+              </a>{" "}
+              or visit our{" "}
+              <Link
+                href="/contact"
+                className="text-ink underline underline-offset-4 hover:text-accent"
+              >
+                Contact page
+              </Link>
               .
             </p>
           </section>

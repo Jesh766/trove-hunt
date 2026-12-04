@@ -55,7 +55,7 @@ export const CATEGORIES: CategoryInfo[] = [
     name: "Viral Products",
     eyebrow: "Internet Favorites",
     description:
-      "Standout finds people keep sharing, unboxing, and recommending — vetted for real-world usefulness.",
+      "Standout finds people keep sharing, unboxing, and recommending — curated for everyday usefulness.",
   },
 ];
 

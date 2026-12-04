@@ -5,19 +5,17 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   Check,
-  Clock,
   ExternalLink,
   Flame,
   Info,
   Minus,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ProductCard, formatInr } from "@/components/ProductCard";
-import { resolveAffiliateUrl, siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { CATEGORY_MAP } from "@/data/categories";
 import { getAllProducts, getProductBySlug } from "@/lib/products-store";
 
@@ -63,34 +61,25 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     .slice(0, 4);
 
   const category = CATEGORY_MAP[product.category];
-  const hasVerifiedPrice = product.price !== null && product.price > 0;
+  const hasPrice = product.price !== null && product.price > 0;
   const imageSrc = product.imageUrl || "/images/product-placeholder.svg";
-  const effectiveAffiliateUrl = resolveAffiliateUrl(product);
-
-  const displayDate = product.lastVerified || product.dateAdded;
-  const formattedUpdated = new Intl.DateTimeFormat("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(displayDate));
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: product.shortDescription,
-    ...(product.asin ? { sku: product.asin } : {}),
     image: imageSrc.startsWith("http")
       ? imageSrc
       : `${siteConfig.url}${imageSrc}`,
     category: category?.name ?? product.category,
-    ...(hasVerifiedPrice
+    ...(hasPrice
       ? {
           offers: {
             "@type": "Offer",
             priceCurrency: "INR",
             price: product.price,
-            url: effectiveAffiliateUrl || product.amazonProductUrl,
+            url: product.amazonProductUrl,
           },
         }
       : {}),
@@ -142,15 +131,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
-              {product.asin && (
-                <span className="absolute top-4 right-4 rounded-full bg-surface/95 backdrop-blur-sm border border-hairline px-3 py-1 text-[11px] font-mono text-ink-secondary">
-                  ASIN: {product.asin}
-                </span>
-              )}
             </div>
           </div>
 
-          {/* Right: Editorial Details & Affiliate CTA */}
+          {/* Right: Editorial Details & Amazon.in Link */}
           <div className="lg:col-span-6 space-y-7">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
@@ -172,14 +156,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     Featured
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 rounded-full bg-subtle border border-hairline px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary capitalize">
-                  <ShieldCheck className="w-3 h-3 text-sage" />
-                  {product.verificationStatus === "verified"
-                    ? "Fully Verified"
-                    : product.verificationStatus === "partial"
-                      ? "ASIN & URL Verified"
-                      : "Unverified"}
-                </span>
               </div>
 
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ink tracking-tight leading-[1.08]">
@@ -191,10 +167,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </p>
             </div>
 
-            {/* Price & Affiliate CTA Box */}
+            {/* Price & Amazon.in CTA Box */}
             <div className="rounded-2xl border border-hairline bg-surface p-6 space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
-                {hasVerifiedPrice ? (
+                {hasPrice ? (
                   <div className="flex items-baseline gap-2.5">
                     <span className="text-2xl font-semibold text-ink">
                       {formatInr(product.price!)}
@@ -212,15 +188,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       Live pricing on Amazon.in
                     </p>
                     <p className="text-xs text-ink-muted">
-                      Prices &amp; availability are verified directly on Amazon.in.
+                      Check current pricing and stock availability directly on Amazon.in.
                     </p>
                   </div>
                 )}
-
-                <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
-                  <Clock className="w-3.5 h-3.5" />
-                  Verified {formattedUpdated}
-                </span>
               </div>
 
               {product.availability && (
@@ -229,52 +200,26 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </p>
               )}
 
-              {effectiveAffiliateUrl ? (
-                <a
-                  href={effectiveAffiliateUrl}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-dark px-7 py-4 text-sm font-semibold text-canvas hover:bg-accent transition-colors"
-                >
-                  <span>View on Amazon</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              ) : (
-                <div className="space-y-3">
-                  <button
-                    type="button"
-                    disabled
-                    aria-disabled="true"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-subtle border border-hairline-strong px-7 py-4 text-sm font-semibold text-ink-muted cursor-not-allowed"
-                  >
-                    <span>Affiliate Link Pending (Tracking ID Not Configured)</span>
-                  </button>
-                  <a
-                    href={product.amazonProductUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-hairline-strong bg-surface px-6 py-3 text-xs font-semibold text-ink hover:border-ink transition-colors"
-                  >
-                    <span>Inspect Product on Amazon.in (Non-Affiliate Link)</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              )}
+              <a
+                href={product.amazonProductUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-dark px-7 py-4 text-sm font-semibold text-canvas hover:bg-accent transition-colors"
+              >
+                <span>View on Amazon.in</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
 
               <p className="flex items-start gap-2 text-[11px] text-ink-muted leading-relaxed">
                 <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                <span>
-                  {effectiveAffiliateUrl
-                    ? `Affiliate link to Amazon.in. ${siteConfig.affiliate.disclosureShort}`
-                    : `Configure NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG or a per-product affiliate URL in Admin Studio to enable affiliate links. ${siteConfig.affiliate.disclosureShort}`}
-                </span>
+                <span>{siteConfig.affiliate.disclosureShort}</span>
               </p>
             </div>
 
             {/* Full Editorial Description */}
             <div className="space-y-3 pt-2">
               <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
-                Why It&apos;s Worth Discovering
+                Overview
               </h2>
               <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
                 {product.fullDescription}
@@ -303,12 +248,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </div>
             )}
 
-            {/* Pros & Cons */}
+            {/* Highlights & Keep in Mind */}
             {(product.pros.length > 0 || product.cons.length > 0) && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="rounded-2xl border border-hairline bg-surface p-5 space-y-3">
                   <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-sage">
-                    What We Like
+                    Highlights
                   </h3>
                   <ul className="space-y-2">
                     {product.pros.map((pro, idx) => (

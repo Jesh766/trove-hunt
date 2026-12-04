@@ -62,13 +62,6 @@ export function ProductCard({ product }: ProductCardProps) {
             </span>
           )}
         </div>
-
-        {/* Top-right ASIN badge */}
-        {product.asin && (
-          <span className="absolute top-3 right-3 rounded-full bg-surface/90 backdrop-blur-sm border border-hairline px-2.5 py-0.5 text-[10px] font-mono text-ink-secondary">
-            {product.asin}
-          </span>
-        )}
       </Link>
 
       {/* Content */}

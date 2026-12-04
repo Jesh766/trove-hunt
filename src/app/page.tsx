@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, Sparkles } from "lucide-react";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { NewsletterSection } from "@/components/NewsletterSection";
 import { ProductCard } from "@/components/ProductCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { CATEGORIES } from "@/data/categories";
+import { GUIDES } from "@/data/guides";
 import { getAllProducts } from "@/lib/products-store";
 import { siteConfig } from "@/config/site";
 
@@ -23,6 +23,7 @@ export default async function HomePage() {
     .filter((p) => p.isBudgetFind || p.category === "budget-finds")
     .slice(0, 4);
   const recentlyAdded = allProducts.slice(0, 4);
+  const featuredGuides = GUIDES.slice(0, 3);
 
   const heroPicks = allProducts.slice(0, 3);
 
@@ -50,7 +51,7 @@ export default async function HomePage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* 3. Hero Section */}
+        {/* Hero Section */}
         <section className="border-b border-hairline bg-canvas">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -58,7 +59,7 @@ export default async function HomePage() {
               <div className="lg:col-span-6 space-y-6">
                 <div className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-secondary">
                   <Sparkles className="w-3.5 h-3.5 text-accent" />
-                  <span>Curated Amazon.in Product Discovery</span>
+                  <span>Curated Product Discovery for India</span>
                 </div>
 
                 <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-ink tracking-tight leading-[1.06]">
@@ -66,8 +67,8 @@ export default async function HomePage() {
                 </h1>
 
                 <p className="text-base sm:text-lg text-ink-secondary max-w-xl leading-relaxed">
-                  Explore trending finds, clever gadgets and everyday essentials
-                  worth discovering.
+                  Explore practical gadgets, workspace upgrades, and everyday
+                  essentials worth discovering.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -78,25 +79,25 @@ export default async function HomePage() {
                     <span>Explore Trending Finds</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
-                  <a
-                    href="#categories"
+                  <Link
+                    href="/guides"
                     className="inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-surface px-6 py-3.5 text-sm font-medium text-ink hover:border-ink transition-colors"
                   >
-                    <span>Browse Categories</span>
-                  </a>
+                    <span>Read Buying Guides</span>
+                  </Link>
                 </div>
 
                 <div className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ink-muted">
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-sage" />
-                    Handpicked for India
+                    Curated for India
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-sage" />
-                    Honest pros &amp; cons
+                    Balanced highlights &amp; trade-offs
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-ink-secondary">
-                    · {allProducts.length} Amazon.in finds indexed
+                    · {allProducts.length} Amazon.in products indexed
                   </span>
                 </div>
               </div>
@@ -159,12 +160,12 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 4. Trending Now */}
+        {/* Trending Now */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           <SectionHeader
-            eyebrow="Rising Fast"
+            eyebrow="Featured Picks"
             title="Trending Now"
-            description="Clever everyday upgrades and studio favourites gaining momentum this week."
+            description="Practical everyday upgrades and workspace essentials worth exploring."
             href="/discover?filter=trending"
             linkLabel="View all trending"
           />
@@ -175,13 +176,13 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 5. Viral Amazon Finds */}
+        {/* Viral Amazon Finds */}
         <section className="border-y border-hairline bg-subtle/60">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
             <SectionHeader
-              eyebrow="Internet Favorites"
+              eyebrow="Everyday Favorites"
               title="Viral Amazon Finds"
-              description="Standout objects people keep sharing and unboxing — vetted for practical daily use."
+              description="Standout objects people frequently share and recommend for practical daily use."
               href="/category/viral-products"
               linkLabel="Explore viral finds"
             />
@@ -193,7 +194,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 6. Shop by Category */}
+        {/* Shop by Category */}
         <section
           id="categories"
           className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20"
@@ -239,13 +240,57 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 7. Popular This Week */}
-        <section className="border-t border-hairline bg-canvas">
+        {/* Buying Guides Section */}
+        <section className="border-y border-hairline bg-subtle/60">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
             <SectionHeader
-              eyebrow="Most Explored"
+              eyebrow="Editorial Guides"
+              title="Buying & Setup Guides"
+              description="Practical checklists and comparisons to help you pick the right tool before you buy."
+              href="/guides"
+              linkLabel="Read all 10 guides"
+            />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {featuredGuides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/guides/${guide.slug}`}
+                  className="group rounded-2xl border border-hairline bg-surface p-6 flex flex-col justify-between hover:border-ink transition-all duration-300"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-semibold uppercase tracking-[0.14em] text-accent">
+                        {guide.eyebrow}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-ink-muted">
+                        <Clock className="w-3 h-3" />
+                        {guide.readingTime}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-2xl text-ink leading-snug group-hover:text-accent transition-colors">
+                      {guide.title}
+                    </h3>
+                    <p className="text-sm text-ink-secondary line-clamp-3 leading-relaxed">
+                      {guide.summary}
+                    </p>
+                  </div>
+                  <div className="mt-5 pt-3 border-t border-hairline flex items-center justify-between text-xs font-semibold text-ink group-hover:text-accent">
+                    <span>Read guide</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Popular This Week */}
+        <section className="bg-canvas">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+            <SectionHeader
+              eyebrow="Editor's Selection"
               title="Popular This Week"
-              description="The most-clicked discoveries across desk setups, kitchen rituals, and daily carry."
+              description="Curated discoveries across desk setups, kitchen rituals, and daily carry."
               href="/discover?filter=featured"
               linkLabel="View featured picks"
             />
@@ -257,13 +302,13 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 8. Budget Finds */}
+        {/* Budget Finds */}
         <section className="border-y border-hairline bg-subtle/60">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
             <SectionHeader
               eyebrow="High-Value Picks"
               title="Budget Finds"
-              description="Thoughtful everyday upgrades that deliver outsized utility without stretching your budget."
+              description="Thoughtful everyday upgrades designed to deliver practical utility."
               href="/category/budget-finds"
               linkLabel="See all budget finds"
             />
@@ -275,12 +320,12 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 9. Recently Added Products */}
+        {/* Recently Added Products */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           <SectionHeader
             eyebrow="Freshly Curated"
             title="Recently Added"
-            description="The newest additions to our discovery index, complete with key features and honest trade-offs."
+            description="The newest additions to our discovery index, complete with key features and trade-offs."
             href="/discover?sort=newest"
             linkLabel="Browse newest"
           />
@@ -291,8 +336,8 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 10. Editorial Product Discovery Banner */}
-        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
+        {/* Editorial Product Discovery Banner */}
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 lg:pb-20 pt-2">
           <div className="rounded-3xl bg-dark text-canvas px-6 py-12 sm:px-12 lg:px-16 lg:py-16 overflow-hidden relative">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-5">
@@ -303,9 +348,9 @@ export default async function HomePage() {
                   Less scrolling through endless listings. More objects worth keeping.
                 </h2>
                 <p className="text-sm sm:text-base text-canvas/75 max-w-xl leading-relaxed">
-                  Trove Hunt exists to filter out the noise. Every product page breaks
-                  down what a product actually does well, where it falls short,
-                  and sends you straight to Amazon.in when you&apos;re ready.
+                  Trove Hunt exists to filter out the noise. Every product page
+                  breaks down what a product does well, what to keep in mind,
+                  and links you straight to Amazon.in to check live details.
                 </p>
                 <div className="pt-2 flex flex-wrap gap-3">
                   <Link
@@ -319,7 +364,7 @@ export default async function HomePage() {
                     href="/about"
                     className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-canvas hover:bg-white/10 transition-colors"
                   >
-                    <span>How We Curate</span>
+                    <span>About Trove Hunt</span>
                   </Link>
                 </div>
               </div>
@@ -332,30 +377,26 @@ export default async function HomePage() {
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                  <p className="font-serif text-3xl text-white">100%</p>
+                  <p className="font-serif text-3xl text-white">{GUIDES.length}</p>
                   <p className="mt-1 text-xs text-canvas/70 leading-relaxed">
-                    Transparent affiliate links with zero fake checkout walls
+                    Practical buying &amp; setup guides for everyday shoppers
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-5 col-span-2">
                   <p className="text-xs font-semibold uppercase tracking-[0.15em] text-amber-300/90">
-                    Price Integrity
+                    Price &amp; Link Policy
                   </p>
                   <p className="mt-1.5 text-xs text-canvas/75 leading-relaxed">
-                    We only display INR pricing when verified. Unverified listings
-                    direct you to Amazon.in for live pricing.
+                    We do not invent prices or ratings. Outbound product buttons
+                    link directly to Amazon.in for live pricing and stock.
                   </p>
                 </div>
               </div>
             </div>
           </div>
         </section>
-
-        {/* 11. Newsletter Section */}
-        <NewsletterSection />
       </main>
 
-      {/* 12. Footer */}
       <Footer />
     </div>
   );

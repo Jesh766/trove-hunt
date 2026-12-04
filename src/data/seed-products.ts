@@ -1,6 +1,6 @@
 import { Product } from "@/types/product";
 
-const VERIFIED_TIMESTAMP = "2026-12-04T16:50:00.000Z";
+// Products start unverified until manually checked by the site owner.
 
 export const SEED_PRODUCTS: Product[] = [
   // --- DESK SETUP (4) ---
@@ -43,8 +43,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: true,
     isBudgetFind: false,
     dateAdded: "2026-12-04T10:00:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-02",
@@ -85,8 +85,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: true,
     isBudgetFind: false,
     dateAdded: "2026-12-04T09:50:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-03",
@@ -127,8 +127,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: true,
     isBudgetFind: false,
     dateAdded: "2026-12-04T09:40:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-04",
@@ -169,8 +169,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: true,
     dateAdded: "2026-12-04T09:30:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
 
   // --- TRENDING GADGETS (5) ---
@@ -213,8 +213,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: true,
     isBudgetFind: false,
     dateAdded: "2026-12-04T09:20:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-06",
@@ -255,8 +255,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: true,
     isBudgetFind: false,
     dateAdded: "2026-12-04T09:10:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-07",
@@ -297,8 +297,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: false,
     dateAdded: "2026-12-04T09:00:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-08",
@@ -339,8 +339,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: true,
     dateAdded: "2026-12-04T08:50:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-09",
@@ -380,8 +380,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: true,
     isBudgetFind: false,
     dateAdded: "2026-12-04T08:40:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
 
   // --- TECH ACCESSORIES (5) ---
@@ -423,8 +423,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: false,
     dateAdded: "2026-12-04T08:30:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-11",
@@ -465,8 +465,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: true,
     isBudgetFind: false,
     dateAdded: "2026-12-04T08:20:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-12",
@@ -506,8 +506,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: false,
     dateAdded: "2026-12-04T08:10:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-13",
@@ -547,8 +547,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: false,
     dateAdded: "2026-12-04T08:00:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-14",
@@ -589,8 +589,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: true,
     isBudgetFind: false,
     dateAdded: "2026-12-04T07:50:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
 
   // --- HOME & KITCHEN (4) ---
@@ -633,8 +633,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: true,
     isBudgetFind: true,
     dateAdded: "2026-12-04T07:40:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-16",
@@ -675,8 +675,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: true,
     isBudgetFind: true,
     dateAdded: "2026-12-04T07:30:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-17",
@@ -717,8 +717,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: true,
     dateAdded: "2026-12-04T07:20:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-18",
@@ -758,8 +758,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: false,
     dateAdded: "2026-12-04T07:10:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
 
   // --- VIRAL PRODUCTS (4) ---
@@ -801,8 +801,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: true,
     isBudgetFind: false,
     dateAdded: "2026-12-04T07:00:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-20",
@@ -842,8 +842,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: true,
     dateAdded: "2026-12-04T06:50:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-21",
@@ -883,8 +883,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: true,
     dateAdded: "2026-12-04T06:40:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-22",
@@ -924,8 +924,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: false,
     dateAdded: "2026-12-04T06:30:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
 
   // --- LIFESTYLE FINDS (3) ---
@@ -968,8 +968,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: true,
     isBudgetFind: false,
     dateAdded: "2026-12-04T06:20:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-24",
@@ -1009,8 +1009,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: false,
     dateAdded: "2026-12-04T06:10:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-25",
@@ -1050,8 +1050,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: false,
     dateAdded: "2026-12-04T06:00:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
 
   // --- PERSONAL CARE (3) ---
@@ -1093,8 +1093,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: false,
     dateAdded: "2026-12-04T05:50:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-27",
@@ -1134,8 +1134,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: false,
     dateAdded: "2026-12-04T05:40:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-28",
@@ -1175,8 +1175,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: false,
     dateAdded: "2026-12-04T05:30:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
 
   // --- BUDGET FINDS (2 dedicated + 7 tagged across categories = 9 total) ---
@@ -1218,8 +1218,8 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: true,
     dateAdded: "2026-12-04T05:20:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
   {
     id: "prod-amz-30",
@@ -1260,7 +1260,7 @@ export const SEED_PRODUCTS: Product[] = [
     isPopularThisWeek: false,
     isBudgetFind: true,
     dateAdded: "2026-12-04T05:10:00.000Z",
-    lastVerified: VERIFIED_TIMESTAMP,
-    verificationStatus: "partial",
+    lastVerified: null,
+    verificationStatus: "unverified",
   },
 ];
