@@ -214,56 +214,67 @@ async function tryGeminiSynthesis(
     `CATALOGUE_FACTS: ${JSON.stringify(catalogueFacts)}`,
   ].join("\n");
 
-  const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const modelsToTry = process.env.GEMINI_MODEL
+    ? [process.env.GEMINI_MODEL]
+    : ["gemini-2.5-flash", "gemini-2.0-flash"];
 
   const recentTurns = history
     .slice(-4)
     .map((m) => `${m.role === "user" ? "User" : "Trove AI"}: ${m.content}`)
     .join("\n");
 
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+  for (const model of modelsToTry) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: controller.signal,
-      body: JSON.stringify({
-        contents: [
-          {
-            role: "user",
-            parts: [
-              {
-                text: `${systemPrompt}\n\nRecent conversation:\n${recentTurns}\n\nCurrent user message: ${query}`,
-              },
-            ],
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [
+            {
+              role: "user",
+              parts: [
+                {
+                  text: `${systemPrompt}\n\nRecent conversation:\n${recentTurns}\n\nCurrent user message: ${query}`,
+                },
+              ],
+            },
+          ],
+          generationConfig: {
+            temperature: 0.3,
+            maxOutputTokens: 240,
           },
-        ],
-        generationConfig: {
-          temperature: 0.3,
-          maxOutputTokens: 240,
-        },
-      }),
-    });
+        }),
+      });
 
-    clearTimeout(timeout);
+      clearTimeout(timeout);
 
-    if (!res.ok) return fallback;
-    const data = await res.json();
-    const text =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
-    if (!text) return fallback;
+      if (!res.ok) {
+        console.warn(`Gemini model ${model} returned HTTP ${res.status}`);
+        continue;
+      }
 
-    return {
-      ...fallback,
-      reply: text,
-      mode: "gemini-grounded",
-    };
-  } catch {
-    return fallback;
+      const data = await res.json();
+      const text =
+        data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+      if (!text) continue;
+
+      return {
+        ...fallback,
+        reply: text,
+        mode: "gemini-grounded",
+      };
+    } catch {
+      continue;
+    }
   }
+
+  return fallback;
 }
 
 export async function runTroveAssistant(
