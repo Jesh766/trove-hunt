@@ -1,69 +1,362 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { NewsletterSection } from "@/components/NewsletterSection";
+import { ProductCard } from "@/components/ProductCard";
+import { SectionHeader } from "@/components/SectionHeader";
+import { CATEGORIES } from "@/data/categories";
+import { getAllProducts } from "@/lib/products-store";
+import { siteConfig } from "@/config/site";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const allProducts = await getAllProducts();
+
+  const trendingProducts = allProducts.filter((p) => p.isTrending).slice(0, 4);
+  const viralProducts = allProducts.filter((p) => p.isViral).slice(0, 4);
+  const popularThisWeek = allProducts.filter((p) => p.isPopularThisWeek).slice(0, 4);
+  const budgetFinds = allProducts
+    .filter((p) => p.isBudgetFind || p.category === "budget-finds")
+    .slice(0, 4);
+  const recentlyAdded = allProducts.slice(0, 4);
+
+  const heroPicks = allProducts.slice(0, 3);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    description: siteConfig.description,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${siteConfig.url}/discover?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <div className="min-h-screen flex flex-col bg-canvas">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <AnnouncementBar />
+      <Navbar />
+
+      <main className="flex-1">
+        {/* 3. Hero Section */}
+        <section className="border-b border-hairline bg-canvas">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Copy */}
+              <div className="lg:col-span-6 space-y-6">
+                <div className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-secondary">
+                  <Sparkles className="w-3.5 h-3.5 text-accent" />
+                  <span>Curated Amazon.in Product Discovery</span>
+                </div>
+
+                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-ink tracking-tight leading-[1.06]">
+                  Discover Things You Didn&apos;t Know You Needed.
+                </h1>
+
+                <p className="text-base sm:text-lg text-ink-secondary max-w-xl leading-relaxed">
+                  Explore trending finds, clever gadgets and everyday essentials
+                  worth discovering.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <Link
+                    href="/discover?filter=trending"
+                    className="inline-flex items-center gap-2 rounded-full bg-dark px-7 py-3.5 text-sm font-medium text-canvas hover:bg-accent transition-colors"
+                  >
+                    <span>Explore Trending Finds</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <a
+                    href="#categories"
+                    className="inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-surface px-6 py-3.5 text-sm font-medium text-ink hover:border-ink transition-colors"
+                  >
+                    <span>Browse Categories</span>
+                  </a>
+                </div>
+
+                <div className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ink-muted">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-sage" />
+                    Handpicked for India
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-sage" />
+                    Honest pros &amp; cons
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-ink-secondary">
+                    · {allProducts.length} Amazon.in finds indexed
+                  </span>
+                </div>
+              </div>
+
+              {/* Right Visual Collage */}
+              <div className="lg:col-span-6">
+                <div className="grid grid-cols-2 gap-4">
+                  {heroPicks[0] && (
+                    <Link
+                      href={`/product/${heroPicks[0].slug}`}
+                      className="group col-span-2 relative aspect-[16/9] rounded-2xl overflow-hidden border border-hairline bg-subtle"
+                    >
+                      <Image
+                        src={heroPicks[0].imageUrl || "/images/product-placeholder.svg"}
+                        alt={heroPicks[0].name}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark/75 via-dark/25 to-transparent p-5 flex items-end justify-between gap-4">
+                        <div>
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-canvas/80">
+                            Featured Pick
+                          </span>
+                          <p className="text-sm sm:text-base font-medium text-white mt-0.5">
+                            {heroPicks[0].name}
+                          </p>
+                        </div>
+                        <span className="rounded-full bg-white/95 p-2 text-ink shrink-0">
+                          <ArrowUpRight className="w-4 h-4" />
+                        </span>
+                      </div>
+                    </Link>
+                  )}
+
+                  {heroPicks.slice(1, 3).map((item) => (
+                    <Link
+                      key={item.id}
+                      href={`/product/${item.slug}`}
+                      className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-hairline bg-subtle"
+                    >
+                      <Image
+                        src={item.imageUrl || "/images/product-placeholder.svg"}
+                        alt={item.name}
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 25vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark/75 via-dark/20 to-transparent p-4">
+                        <p className="text-xs sm:text-sm font-medium text-white line-clamp-1">
+                          {item.name}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Trending Now */}
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <SectionHeader
+            eyebrow="Rising Fast"
+            title="Trending Now"
+            description="Clever everyday upgrades and studio favourites gaining momentum this week."
+            href="/discover?filter=trending"
+            linkLabel="View all trending"
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {trendingProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+
+        {/* 5. Viral Amazon Finds */}
+        <section className="border-y border-hairline bg-subtle/60">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+            <SectionHeader
+              eyebrow="Internet Favorites"
+              title="Viral Amazon Finds"
+              description="Standout objects people keep sharing and unboxing — vetted for practical daily use."
+              href="/category/viral-products"
+              linkLabel="Explore viral finds"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {viralProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Shop by Category */}
+        <section
+          id="categories"
+          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20"
+        >
+          <SectionHeader
+            eyebrow="Curated Shelves"
+            title="Shop by Category"
+            description="Browse eight focused collections built around how you work, live, and unwind."
+            href="/discover"
+            linkLabel="Open full catalogue"
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {CATEGORIES.map((category) => {
+              const count = allProducts.filter(
+                (p) => p.category === category.slug
+              ).length;
+              return (
+                <Link
+                  key={category.slug}
+                  href={`/category/${category.slug}`}
+                  className="group rounded-2xl border border-hairline bg-surface p-6 hover:border-ink hover:shadow-[0_10px_28px_-14px_rgba(20,20,19,0.12)] transition-all duration-300 flex flex-col justify-between min-h-[156px]"
+                >
+                  <div>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                      {category.eyebrow}
+                    </span>
+                    <h3 className="mt-1.5 text-lg font-semibold text-ink group-hover:text-accent transition-colors">
+                      {category.name}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-ink-secondary line-clamp-2 leading-relaxed">
+                      {category.description}
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-xs font-medium text-ink-muted group-hover:text-ink transition-colors">
+                    <span>
+                      {count} {count === 1 ? "find" : "finds"}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 7. Popular This Week */}
+        <section className="border-t border-hairline bg-canvas">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+            <SectionHeader
+              eyebrow="Most Explored"
+              title="Popular This Week"
+              description="The most-clicked discoveries across desk setups, kitchen rituals, and daily carry."
+              href="/discover?filter=featured"
+              linkLabel="View featured picks"
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {popularThisWeek.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 8. Budget Finds */}
+        <section className="border-y border-hairline bg-subtle/60">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+            <SectionHeader
+              eyebrow="High-Value Picks"
+              title="Budget Finds"
+              description="Thoughtful everyday upgrades that deliver outsized utility without stretching your budget."
+              href="/category/budget-finds"
+              linkLabel="See all budget finds"
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {budgetFinds.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 9. Recently Added Products */}
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <SectionHeader
+            eyebrow="Freshly Curated"
+            title="Recently Added"
+            description="The newest additions to our discovery index, complete with key features and honest trade-offs."
+            href="/discover?sort=newest"
+            linkLabel="Browse newest"
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {recentlyAdded.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+
+        {/* 10. Editorial Product Discovery Banner */}
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
+          <div className="rounded-3xl bg-dark text-canvas px-6 py-12 sm:px-12 lg:px-16 lg:py-16 overflow-hidden relative">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300/90">
+                  Our Curation Standard
+                </span>
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.1] text-white">
+                  Less scrolling through endless listings. More objects worth keeping.
+                </h2>
+                <p className="text-sm sm:text-base text-canvas/75 max-w-xl leading-relaxed">
+                  Trove Hunt exists to filter out the noise. Every product page breaks
+                  down what a product actually does well, where it falls short,
+                  and sends you straight to Amazon.in when you&apos;re ready.
+                </p>
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <Link
+                    href="/discover"
+                    className="inline-flex items-center gap-2 rounded-full bg-canvas px-6 py-3 text-sm font-medium text-ink hover:bg-white transition-colors"
+                  >
+                    <span>Explore Full Catalogue</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-canvas hover:bg-white/10 transition-colors"
+                  >
+                    <span>How We Curate</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 grid grid-cols-2 gap-4 text-left">
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <p className="font-serif text-3xl text-white">08</p>
+                  <p className="mt-1 text-xs text-canvas/70 leading-relaxed">
+                    Focused lifestyle &amp; tech categories curated for India
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <p className="font-serif text-3xl text-white">100%</p>
+                  <p className="mt-1 text-xs text-canvas/70 leading-relaxed">
+                    Transparent affiliate links with zero fake checkout walls
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-5 col-span-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-amber-300/90">
+                    Price Integrity
+                  </p>
+                  <p className="mt-1.5 text-xs text-canvas/75 leading-relaxed">
+                    We only display INR pricing when verified. Unverified listings
+                    direct you to Amazon.in for live pricing.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 11. Newsletter Section */}
+        <NewsletterSection />
       </main>
+
+      {/* 12. Footer */}
+      <Footer />
     </div>
   );
 }
