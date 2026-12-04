@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Clock } from "lucide-react";
+import { ArrowRight, BookOpen, Calendar, Clock, User } from "lucide-react";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -10,8 +10,16 @@ import { CATEGORY_MAP } from "@/data/categories";
 export const metadata: Metadata = {
   title: "Buying Guides & Desk Setup Articles",
   description:
-    "Practical buying guides, workspace ergonomics notes, and everyday product comparisons for shoppers in India.",
+    "Practical buying guides, product comparisons, and pre-purchase checklists for shoppers in India.",
 };
+
+function formatDate(isoDate: string): string {
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(isoDate));
+}
 
 export default function GuidesPage() {
   return (
@@ -29,8 +37,9 @@ export default function GuidesPage() {
             Buying &amp; Setup Guides
           </h1>
           <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
-            Clear, practical notes to help you choose useful gear for your desk,
-            kitchen, and daily carry without marketing fluff.
+            Clear comparisons, who each option suits, key drawbacks, and
+            pre-purchase checklists to help you choose useful gear for your
+            desk, kitchen, and daily carry.
           </p>
         </div>
 
@@ -63,12 +72,24 @@ export default function GuidesPage() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-hairline flex items-center justify-between text-xs font-medium text-ink-muted group-hover:text-ink transition-colors">
-                  <span>{cat?.name ?? guide.category}</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-ink group-hover:text-accent">
-                    Read guide
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </span>
+                <div className="mt-6 pt-4 border-t border-hairline space-y-2">
+                  <div className="flex items-center justify-between text-[11px] text-ink-muted">
+                    <span className="inline-flex items-center gap-1">
+                      <User className="w-3 h-3" />
+                      {guide.author}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="w-3 h-3" />
+                      {formatDate(guide.publishedDate)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs font-medium text-ink-muted group-hover:text-ink transition-colors">
+                    <span>{cat?.name ?? guide.category}</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-ink group-hover:text-accent">
+                      Read guide
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
                 </div>
               </Link>
             );

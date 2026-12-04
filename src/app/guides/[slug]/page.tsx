@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Clock } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  Check,
+  CheckSquare,
+  Clock,
+  User,
+} from "lucide-react";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -14,6 +22,14 @@ export const dynamic = "force-dynamic";
 
 interface GuideDetailProps {
   params: Promise<{ slug: string }>;
+}
+
+function formatDate(isoDate: string): string {
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(isoDate));
 }
 
 export async function generateMetadata({
@@ -55,7 +71,7 @@ export default async function GuideDetailPage({ params }: GuideDetailProps) {
           Back to all guides
         </Link>
 
-        <article className="space-y-8">
+        <article className="space-y-10">
           <header className="space-y-4 border-b border-hairline pb-8">
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <span className="font-semibold uppercase tracking-[0.16em] text-accent">
@@ -75,8 +91,20 @@ export default async function GuideDetailPage({ params }: GuideDetailProps) {
             <p className="text-base sm:text-lg text-ink-secondary leading-relaxed">
               {guide.summary}
             </p>
+
+            <div className="flex flex-wrap items-center gap-5 pt-1 text-xs text-ink-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <User className="w-3.5 h-3.5" />
+                By <strong className="text-ink font-medium">{guide.author}</strong>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5" />
+                Published {formatDate(guide.publishedDate)}
+              </span>
+            </div>
           </header>
 
+          {/* Guide Body */}
           <div className="space-y-8">
             {guide.sections.map((section) => (
               <section key={section.heading} className="space-y-2.5">
@@ -90,6 +118,63 @@ export default async function GuideDetailPage({ params }: GuideDetailProps) {
             ))}
           </div>
 
+          {/* Options Comparison */}
+          <section className="space-y-4">
+            <h2 className="font-serif text-2xl sm:text-3xl text-ink">
+              Comparing Your Options
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {guide.comparisons.map((item) => (
+                <div
+                  key={item.option}
+                  className="rounded-2xl border border-hairline bg-surface p-5 flex flex-col justify-between space-y-4"
+                >
+                  <div className="space-y-2">
+                    <h3 className="text-sm font-semibold text-ink">
+                      {item.option}
+                    </h3>
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-sage mb-1">
+                        Best For
+                      </p>
+                      <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                        {item.bestFor}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="pt-3 border-t border-hairline">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-accent mb-1">
+                      Drawback
+                    </p>
+                    <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                      {item.drawback}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Buying Checklist */}
+          <section className="rounded-2xl border border-hairline bg-subtle/60 p-6 space-y-3">
+            <h2 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink">
+              <CheckSquare className="w-4 h-4 text-accent" />
+              Before You Buy Checklist
+            </h2>
+            <ul className="space-y-2.5">
+              {guide.checklist.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm text-ink-secondary leading-relaxed"
+                >
+                  <span className="mt-1 h-2 w-2 rounded-full bg-accent shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Key Takeaways */}
           <div className="rounded-2xl border border-hairline bg-surface p-6 space-y-3">
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-sage">
               Key Takeaways

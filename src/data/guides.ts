@@ -1,16 +1,26 @@
 import { CategorySlug } from "@/types/product";
 
+export interface GuideComparisonItem {
+  option: string;
+  bestFor: string;
+  drawback: string;
+}
+
 export interface GuideArticle {
   slug: string;
   title: string;
   eyebrow: string;
   category: CategorySlug;
+  author: string;
+  publishedDate: string;
   readingTime: string;
   summary: string;
   sections: {
     heading: string;
     body: string;
   }[];
+  comparisons: GuideComparisonItem[];
+  checklist: string[];
   takeaways: string[];
 }
 
@@ -20,22 +30,47 @@ export const GUIDES: GuideArticle[] = [
     title: "How to Choose a Monitor Light Bar for Eye Comfort",
     eyebrow: "Desk Setup Guide",
     category: "desk-setup",
-    readingTime: "4 min read",
+    author: "jayshil thakkar",
+    publishedDate: "2026-12-04",
+    readingTime: "5 min read",
     summary:
-      "What asymmetric optics, colour temperature ranges, and bezel clamps actually do—and how to tell if a monitor light bar fits your display.",
+      "Comparing monitor light bars, traditional desk lamps, and bias lighting—who each option suits, common drawbacks, and what to check before buying.",
     sections: [
       {
         heading: "Why Asymmetric Optics Matter",
-        body: "Unlike standard desk lamps that flood light in all directions, a dedicated monitor light bar uses angled optics to project light downward onto your keyboard and desk surface while keeping direct glare off the monitor panel.",
+        body: "Unlike standard desk lamps that flood light in all directions, a dedicated monitor light bar uses angled optics to project light downward onto your keyboard and notebook while keeping direct glare off the monitor panel.",
       },
       {
-        heading: "Check Your Monitor Bezel First",
-        body: "Most monitor light bars rely on a weighted counterweight clip. If you use an ultra-thin frameless display or a heavily curved screen, check the clamp clearance and whether a top-mounted webcam sits in the middle.",
+        heading: "Check Your Monitor Bezel and Webcam",
+        body: "Most monitor light bars rely on a weighted counterweight clip. If you use an ultra-thin frameless display, a heavily curved screen, or a clip-on webcam in the center of the top bezel, check physical clearance before ordering.",
       },
       {
-        heading: "Colour Temperature and Power",
-        body: "Look for stepless dimming and colour temperature adjustment between warm evening tones (around 2700K–3000K) and neutral daylight (around 5000K–6500K). USB-powered bars can draw power from a monitor hub or wall adapter.",
+        heading: "Power and Colour Controls",
+        body: "Look for stepless dimming and warm-to-cool colour adjustment so you can match warm room lighting in the evening or cooler daylight during the afternoon. USB-powered bars can plug into a monitor USB hub or a separate wall adapter.",
       },
+    ],
+    comparisons: [
+      {
+        option: "Asymmetric Monitor Light Bar",
+        bestFor: "Compact desks, multi-hour typing, and reducing screen reflections.",
+        drawback: "Can interfere with center-mounted webcams or thick curved bezels.",
+      },
+      {
+        option: "Traditional Articulated Desk Lamp",
+        bestFor: "Drafting, reading physical books away from the monitor, and flexible positioning.",
+        drawback: "Takes up desk footprint and can cast glare on glossy displays.",
+      },
+      {
+        option: "Rear Bias LED Strip",
+        bestFor: "Softening harsh contrast behind a monitor in dark rooms.",
+        drawback: "Does not illuminate your keyboard or desk surface for writing.",
+      },
+    ],
+    checklist: [
+      "Confirm whether your monitor top edge is flat or curved and check clamp thickness limits.",
+      "Decide where a clip-on webcam will sit if the center bezel is occupied.",
+      "Check if the light bar uses a wired inline controller or a wireless desk puck.",
+      "Verify whether a USB wall adapter is included or if you will power it via your monitor/hub.",
     ],
     takeaways: [
       "Prioritize asymmetric beam optics to avoid screen reflections.",
@@ -48,22 +83,47 @@ export const GUIDES: GuideArticle[] = [
     title: "Ergonomic Laptop Stand & Desk Height Guide for WFH",
     eyebrow: "Workspace Ergonomics",
     category: "desk-setup",
-    readingTime: "4 min read",
+    author: "jayshil thakkar",
+    publishedDate: "2026-12-04",
+    readingTime: "5 min read",
     summary:
-      "Elevating your laptop screen reduces neck strain—but only when paired with the right external keyboard and viewing angle.",
+      "Comparing foldable risers, 360-degree rotating stands, and fixed vertical docks—who each suits and why an external keyboard is essential.",
     sections: [
       {
         heading: "Eye-Level Screen Alignment",
-        body: "When a laptop sits flat on a desk, you naturally hunch downward. Raising the top third of the display closer to eye level helps keep your neck neutral during long workdays.",
+        body: "When a laptop sits flat on a desk, you naturally hunch downward. Raising the top edge of the display closer to eye level helps keep your neck in a more neutral posture during long workdays.",
       },
       {
-        heading: "Fixed vs. 360-Degree Rotating Risers",
-        body: "Compact 6-angle folding risers are light enough for backpacks and cafés, while heavier rotating stands make it easy to turn your screen during desk-side discussions.",
+        heading: "Choosing Between Foldable and Rotating Stands",
+        body: "Slim 6-angle aluminum risers fold flat into a laptop sleeve for cafés and hybrid offices, while 360-degree rotating bases are convenient if you frequently turn your screen toward someone sitting beside you.",
       },
       {
         heading: "Do Not Skip an External Keyboard",
-        body: "Typing on an elevated laptop keyboard strains your wrists. Always pair a laptop stand with an external Bluetooth or wired keyboard and mouse.",
+        body: "Typing on a steeply angled laptop keyboard strains your wrists. Pair any elevated laptop stand with an external Bluetooth or wired keyboard and mouse.",
       },
+    ],
+    comparisons: [
+      {
+        option: "Foldable 6-Angle Aluminum Riser",
+        bestFor: "Commuters, hybrid workers, and students carrying gear in a backpack.",
+        drawback: "Lower maximum height than tall vertical risers.",
+      },
+      {
+        option: "360° Rotating Swivel Laptop Stand",
+        bestFor: "Fixed home desks and collaborative side-by-side screen sharing.",
+        drawback: "Heavier and bulkier to pack for daily travel.",
+      },
+      {
+        option: "Vertical Clamshell Dock",
+        bestFor: "Users running an external monitor who want the laptop closed and upright.",
+        drawback: "Cannot use the built-in laptop screen or webcam while docked.",
+      },
+    ],
+    checklist: [
+      "Confirm the stand supports your laptop's screen size and weight.",
+      "Look for open-frame ventilation cutouts so bottom air vents stay unobstructed.",
+      "Ensure silicone anti-slip pads cover both the base and the front lip.",
+      "Budget for an external keyboard and mouse if you don't already own them.",
     ],
     takeaways: [
       "Aim to align the top edge of your screen near eye height.",
@@ -76,26 +136,51 @@ export const GUIDES: GuideArticle[] = [
     title: "USB-C Power Delivery Explained: 20W vs Higher-Wattage Chargers",
     eyebrow: "Charging Basics",
     category: "tech-accessories",
+    author: "jayshil thakkar",
+    publishedDate: "2026-12-04",
     readingTime: "5 min read",
     summary:
-      "Understanding USB-C PD wattage, cable ratings, and when a compact 20W adapter is enough versus when you need more headroom.",
+      "Comparing 20W compact wall adapters, multi-port GaN bricks, and 20000mAh power banks—who each suits and what cable details to check.",
     sections: [
       {
         heading: "What 20W Power Delivery Covers",
-        body: "A compact 20W USB-C PD adapter is well suited for modern smartphones, earbuds, and e-readers, offering noticeably faster top-ups than legacy 5W–10W bricks in a pocket-sized form factor.",
+        body: "A compact 20W USB-C PD adapter is well suited for modern smartphones, wireless earbuds, and e-readers, offering faster charging than older 5W bricks in a pocket-sized housing.",
       },
       {
         heading: "Check Your Cable Connector Type",
-        body: "Fast Power Delivery speeds require a USB-C to USB-C cable for PD negotiation, whereas USB-A to USB-C cables are typically used for standard 3A charging on older wall bricks and power banks.",
+        body: "USB-C Power Delivery requires a USB-C to USB-C cable (or USB-C to Lightning for older iPhones) for PD negotiation, whereas USB-A to USB-C cables are typically used with standard wall ports and power banks.",
       },
       {
         heading: "Power Banks With Built-In Cables",
-        body: "For daily commutes, high-capacity 20000mAh power banks with integrated Type-C cables reduce the chance of leaving a charging cord behind.",
+        body: "For daily commutes or train travel, 20000mAh power banks with an integrated Type-C cable reduce the chance of forgetting a charging cord at home.",
       },
     ],
+    comparisons: [
+      {
+        option: "Compact 20W Single-Port USB-C Brick",
+        bestFor: "Overnight bedside charging and minimalist pocket carry for phones.",
+        drawback: "Only charges one device at a time and won't fast-charge laptops.",
+      },
+      {
+        option: "Multi-Port GaN Charger (45W–65W+)",
+        bestFor: "Travellers charging a laptop, phone, and earbuds from one wall socket.",
+        drawback: "Higher upfront cost and heavier on loose wall outlets.",
+      },
+      {
+        option: "20000mAh Power Bank with Built-in Cable",
+        bestFor: "Long commutes, flights, and areas with unreliable wall power.",
+        drawback: "Noticeably heavier in a pocket than 10000mAh slim banks.",
+      },
+    ],
+    checklist: [
+      "Check whether the wall adapter includes a cable in the box or is brick-only.",
+      "Confirm Indian BIS certification and compatible Indian 2-pin/3-pin plug type.",
+      "Match cable connectors (USB-C to USB-C vs USB-A to USB-C) to your adapter.",
+      "Check airline carry-on Wh limits (under 100Wh) if flying with high-capacity power banks.",
+    ],
     takeaways: [
-      "Match your wall adapter wattage to your primary device (20W for phones, higher for laptops).",
-      "Keep a spare USB-C cable rated for the connector type your adapter uses.",
+      "Match your wall adapter wattage to your primary device.",
+      "Keep a spare cable matched to your adapter's port type.",
       "Built-in power bank cables simplify everyday carry.",
     ],
   },
@@ -104,22 +189,47 @@ export const GUIDES: GuideArticle[] = [
     title: "Choosing a Handheld Milk Frother for Home Coffee & Matcha",
     eyebrow: "Home & Kitchen",
     category: "home-kitchen",
-    readingTime: "3 min read",
+    author: "jayshil thakkar",
+    publishedDate: "2026-12-04",
+    readingTime: "4 min read",
     summary:
-      "How rechargeable 3-speed handheld frothers compare with battery-powered whisks for daily lattes, cold coffee, and matcha.",
+      "Comparing USB-rechargeable handheld frothers, AA-battery whisks, and manual French press frothing—who each suits and cleaning trade-offs.",
     sections: [
       {
         heading: "USB Rechargeable vs. AA Batteries",
-        body: "Disposable AA batteries lose torque as they drain, leading to weak foam. USB-rechargeable handheld frothers maintain steadier motor speed and avoid recurring battery swaps.",
+        body: "Disposable AA batteries lose torque as they drain, leading to weak foam. USB-rechargeable handheld frothers maintain steadier motor speed and avoid recurring battery replacements.",
       },
       {
         heading: "Multi-Speed Control",
-        body: "Lower speeds gently blend matcha or protein powder without splashing, while higher speeds incorporate air quickly into warm milk for microfoam.",
+        body: "Lower speeds gently blend matcha, cocoa, or protein powder without splashing, while higher speeds incorporate air into warm milk for microfoam.",
       },
       {
         heading: "Care and Cleaning",
-        body: "Look for detachable stainless steel whisks that rinse clean in warm water. Avoid submerging the motorised handle housing.",
+        body: "Look for detachable stainless steel whisks that rinse clean in warm water. Never submerge the motorised handle housing.",
       },
+    ],
+    comparisons: [
+      {
+        option: "USB-Rechargeable 3-Speed Frother",
+        bestFor: "Daily lattes, cold coffee, and matcha without buying AA cells.",
+        drawback: "Needs periodic USB charging and careful keeping of the handle dry.",
+      },
+      {
+        option: "AA-Battery Handheld Whisk",
+        bestFor: "Occasional weekend use or keeping as a low-cost backup.",
+        drawback: "Motor slows down as batteries weaken; ongoing battery cost.",
+      },
+      {
+        option: "Manual French Press Plunger",
+        bestFor: "Silky, dense foam for two cups at once without any electronics.",
+        drawback: "More glassware to wash after every cup.",
+      },
+    ],
+    checklist: [
+      "Prefer food-grade 304 stainless steel detachable whisk heads.",
+      "Check if a countertop stand is included so the whisk doesn't touch surfaces.",
+      "Use a tall, narrow mug to minimize splashes when running at top speed.",
+      "Confirm whether a USB charging cable is included in the package.",
     ],
     takeaways: [
       "USB-rechargeable motors deliver steadier torque than disposable-cell frothers.",
@@ -132,22 +242,47 @@ export const GUIDES: GuideArticle[] = [
     title: "Portable Travel Kettles vs. Standard 1.5L Electric Kettles",
     eyebrow: "Kitchen & Travel",
     category: "viral-products",
+    author: "jayshil thakkar",
+    publishedDate: "2026-12-04",
     readingTime: "4 min read",
     summary:
-      "Deciding between a compact 500ml cool-touch travel kettle and a full-size 1.5L stainless steel kitchen kettle.",
+      "Comparing 500ml cool-touch travel kettles, 1.5L stainless steel kitchen kettles, and stovetop kettles—who each suits and key safety checks.",
     sections: [
       {
         heading: "When a 500ml Travel Kettle Makes Sense",
-        body: "If you travel frequently or live in a hostel or studio room, a tumbler-sized 500ml kettle packs easily into luggage and boils enough water for one or two cups of tea or coffee.",
+        body: "If you travel frequently or stay in a hostel or studio room, a tumbler-sized 500ml kettle packs easily into luggage and boils enough water for one or two cups of tea or coffee.",
       },
       {
         heading: "When to Choose a 1.5L Kitchen Kettle",
-        body: "For households or shared kitchens, a 1500W 1.5-litre kettle with a 360-degree swivel base boils larger batches quickly for chai, pour-over coffee, or instant cooking prep.",
+        body: "For households or shared kitchens, a 1500W 1.5-litre kettle with a 360-degree swivel base boils larger batches quickly for chai, pour-over coffee, or cooking prep.",
       },
       {
         heading: "Safety Features to Look For",
         body: "Automatic shut-off, boil-dry protection, and cool-touch outer walls are worthwhile baseline safety features in both sizes.",
       },
+    ],
+    comparisons: [
+      {
+        option: "500ml Portable Travel Kettle",
+        bestFor: "Solo travellers, hotel stays, hostel rooms, and office desks.",
+        drawback: "Small 1–2 cup capacity and slower wattage than full-size kettles.",
+      },
+      {
+        option: "1.5L Stainless Steel Electric Kettle",
+        bestFor: "Families, shared kitchens, and quick boiling for cooking or multiple mugs.",
+        drawback: "Single-wall steel exterior gets hot; too bulky for cabin bags.",
+      },
+      {
+        option: "Stovetop Gooseneck Kettle",
+        bestFor: "Precision pour-over coffee brewing on gas or induction stoves.",
+        drawback: "Requires a stove and has no automatic shut-off.",
+      },
+    ],
+    checklist: [
+      "Verify Indian 230V / 50Hz compatibility and plug type (6A vs 16A).",
+      "Check for automatic cut-off and boil-dry protection.",
+      "Ensure the inner lining is food-grade stainless steel.",
+      "Avoid boiling thick milk directly inside standard electric water kettles.",
     ],
     takeaways: [
       "Choose 500ml for cabin bags, solo desks, and hotel stays.",
@@ -160,9 +295,11 @@ export const GUIDES: GuideArticle[] = [
     title: "Multi-Device Bluetooth Keyboards for Phone, Tablet & Laptop",
     eyebrow: "Desk Setup",
     category: "desk-setup",
+    author: "jayshil thakkar",
+    publishedDate: "2026-12-04",
     readingTime: "4 min read",
     summary:
-      "How Easy-Switch wireless keyboards streamline switching between a work laptop, personal tablet, and smartphone.",
+      "Comparing compact multi-device scissor keyboards, full-size wireless boards, and mechanical keyboards—who each suits and key drawbacks.",
     sections: [
       {
         heading: "Seamless Device Switching",
@@ -177,6 +314,29 @@ export const GUIDES: GuideArticle[] = [
         body: "If you switch between Windows and macOS or iPadOS, look for dual-printed modifier legends and customisable shortcut keys.",
       },
     ],
+    comparisons: [
+      {
+        option: "Compact Multi-Device Scissor Keyboard",
+        bestFor: "Minimalist desks, tablet typing, and quiet shared workspaces.",
+        drawback: "Omits a dedicated number pad and usually lacks key backlighting.",
+      },
+      {
+        option: "Full-Size Wireless Office Keyboard",
+        bestFor: "Accounting, heavy Excel work, and users who rely on a numpad.",
+        drawback: "Takes up wide desk space and is awkward to carry in a bag.",
+      },
+      {
+        option: "Compact Wireless Mechanical Keyboard",
+        bestFor: "Long-form writers and developers who prefer tactile key travel.",
+        drawback: "Heavier, thicker, and louder in quiet rooms.",
+      },
+    ],
+    checklist: [
+      "Confirm 3-channel Bluetooth switching if you juggle laptop, tablet, and phone.",
+      "Check dual Windows/macOS keycap legends if you use both platforms.",
+      "Verify battery type (AAA cells vs USB-C rechargeable).",
+      "Check whether a 2.4GHz USB dongle is included or if it is Bluetooth-only.",
+    ],
     takeaways: [
       "3-channel Bluetooth switching keeps compact desks clutter-free.",
       "Check OS compatibility across Windows, macOS, and Android/iPadOS.",
@@ -188,9 +348,11 @@ export const GUIDES: GuideArticle[] = [
     title: "Indoor 360° Smart Cameras: What to Check Before Buying",
     eyebrow: "Smart Home",
     category: "trending-gadgets",
-    readingTime: "4 min read",
+    author: "jayshil thakkar",
+    publishedDate: "2026-12-04",
+    readingTime: "5 min read",
     summary:
-      "Key things to check—from local microSD storage and night vision range to Wi-Fi band compatibility—before placing an indoor camera.",
+      "Comparing pan-and-tilt indoor cameras, fixed wide-angle cams, and battery cams—storage options, Wi-Fi requirements, and privacy checks.",
     sections: [
       {
         heading: "Local Storage vs. Cloud Subscriptions",
@@ -201,14 +363,37 @@ export const GUIDES: GuideArticle[] = [
         body: "A 360-degree horizontal pan range covers an entire living room or entryway from a single shelf or ceiling mount, while infrared night vision keeps footage clear in low light.",
       },
       {
-        heading: "Network & Privacy Basics",
+        heading: "Network and Privacy Basics",
         body: "Most indoor smart cameras connect over 2.4GHz Wi-Fi. Place cameras only in common areas you intend to monitor and keep firmware updated via the companion app.",
       },
+    ],
+    comparisons: [
+      {
+        option: "Wired 360° Pan-and-Tilt Indoor Camera",
+        bestFor: "Living rooms, entryways, and pet monitoring with full-room coverage.",
+        drawback: "Requires continuous wall power and indoor placement only.",
+      },
+      {
+        option: "Fixed Wide-Angle Indoor Camera",
+        bestFor: "Pointing at a single doorway or baby crib at a lower cost.",
+        drawback: "Cannot pan remotely to check blind spots.",
+      },
+      {
+        option: "Outdoor Weatherproof Bullet/Dome Camera",
+        bestFor: "Balconies, gates, and parking areas exposed to rain and dust.",
+        drawback: "More involved installation and weatherproof cabling.",
+      },
+    ],
+    checklist: [
+      "Confirm microSD card support and maximum supported card capacity.",
+      "Check whether your router broadcasts a 2.4GHz Wi-Fi network.",
+      "Look for a physical privacy shutter or app-based privacy mode.",
+      "Check if a wall/ceiling mounting bracket and long power cable are included.",
     ],
     takeaways: [
       "Confirm microSD card support if you prefer local recording.",
       "Check 2.4GHz Wi-Fi availability in the room you plan to monitor.",
-      "Use two-way audio and motion zones to reduce false alerts.",
+      "Use motion zones and privacy modes thoughtfully.",
     ],
   },
   {
@@ -216,9 +401,11 @@ export const GUIDES: GuideArticle[] = [
     title: "E-Ink Readers vs. Tablets for Daily Reading",
     eyebrow: "Lifestyle Finds",
     category: "lifestyle-finds",
+    author: "jayshil thakkar",
+    publishedDate: "2026-12-04",
     readingTime: "4 min read",
     summary:
-      "Why a dedicated 300 ppi glare-free e-reader feels different from reading on a glass tablet or phone screen.",
+      "Comparing compact 6-inch E-Ink readers, larger waterproof e-readers, and colour tablets—who each suits and format trade-offs.",
     sections: [
       {
         heading: "Glare-Free Paper-Like Displays",
@@ -230,8 +417,31 @@ export const GUIDES: GuideArticle[] = [
       },
       {
         heading: "When a Tablet Still Wins",
-        body: "If you mostly read colour PDFs, magazines, or annotated textbooks, a larger colour tablet remains more versatile.",
+        body: "If you mostly read colour PDFs, magazines, comics, or annotated textbooks, a larger colour tablet remains more versatile.",
       },
+    ],
+    comparisons: [
+      {
+        option: "Compact 6-inch E-Ink Reader",
+        bestFor: "Novels, non-fiction, daily commuting, and distraction-free bedtime reading.",
+        drawback: "Small monochrome screen is cramped for multi-column academic PDFs.",
+      },
+      {
+        option: "Large / Waterproof E-Reader",
+        bestFor: "Poolside/monsoon travel and slightly larger page layouts.",
+        drawback: "Less pocketable and higher price tier.",
+      },
+      {
+        option: "10–11 inch Colour Tablet",
+        bestFor: "Textbooks, colour magazines, note-taking, and video.",
+        drawback: "Screen glare outdoors, notifications, and frequent charging.",
+      },
+    ],
+    checklist: [
+      "Check display pixel density (300 ppi keeps small text crisp).",
+      "Decide if you need warm-light colour adjustment or waterproofing.",
+      "Verify USB-C charging and storage capacity if you read audiobooks or manga.",
+      "Confirm your preferred ebook formats (Kindle Store, EPUB, PDF) are supported.",
     ],
     takeaways: [
       "300 ppi E-Ink screens render crisp text without harsh screen glare.",
@@ -244,9 +454,11 @@ export const GUIDES: GuideArticle[] = [
     title: "Insulated Stainless Steel Flasks: What Actually Matters",
     eyebrow: "Everyday Carry",
     category: "lifestyle-finds",
-    readingTime: "3 min read",
+    author: "jayshil thakkar",
+    publishedDate: "2026-12-04",
+    readingTime: "4 min read",
     summary:
-      "Comparing 304/18-8 stainless steel grades, lid styles, and capacities (700ml vs 1000ml) for Indian commutes and gym bags.",
+      "Comparing 700ml everyday bottles, 1000ml thermosteel flasks, and single-wall steel bottles—steel grades, lids, and care tips.",
     sections: [
       {
         heading: "Why Steel Grade Matters",
@@ -261,6 +473,29 @@ export const GUIDES: GuideArticle[] = [
         body: "Flip lids make pouring hot drinks convenient at a desk, while wide-mouth screw caps are easy to clean and drop ice cubes into.",
       },
     ],
+    comparisons: [
+      {
+        option: "700ml Vacuum Insulated Bottle",
+        bestFor: "Gym bags, backpack side pockets, and daily office commutes.",
+        drawback: "Needs a refill midway through very hot summer days.",
+      },
+      {
+        option: "1000ml Thermosteel Flip-Lid Flask",
+        bestFor: "Road trips, full workdays, and keeping hot chai or chilled water.",
+        drawback: "Too tall and wide for small sling bags or narrow cup holders.",
+      },
+      {
+        option: "Single-Wall Stainless Steel Bottle",
+        bestFor: "Lightweight fridge water storage without insulation bulk.",
+        drawback: "Sweats with cold water and does not retain heat.",
+      },
+    ],
+    checklist: [
+      "Look for 304 (18/8) food-grade stainless steel inside and out.",
+      "Check whether the lid uses a replaceable silicone gasket for leak resistance.",
+      "Measure your backpack pocket or car cup holder if buying 1000ml.",
+      "Hand-wash vacuum flasks rather than putting them in a dishwasher.",
+    ],
     takeaways: [
       "Look for 304 (18/8) food-grade stainless steel with double-wall insulation.",
       "Match 700ml or 1000ml capacity to your bag and daily routine.",
@@ -272,9 +507,11 @@ export const GUIDES: GuideArticle[] = [
     title: "Simple Maintenance Tools for a Cleaner Desk & Tech Setup",
     eyebrow: "Budget & Care",
     category: "budget-finds",
-    readingTime: "3 min read",
+    author: "jayshil thakkar",
+    publishedDate: "2026-12-04",
+    readingTime: "4 min read",
     summary:
-      "Small, practical desk habits—from paperless LCD scratchpads to refillable screen cleaners—that keep workspaces tidy.",
+      "Comparing paperless LCD writing pads vs. sticky notes, and refillable microfiber screen cleaners vs. disposable wipes.",
     sections: [
       {
         heading: "Cut Down on Loose Sticky Notes",
@@ -282,12 +519,35 @@ export const GUIDES: GuideArticle[] = [
       },
       {
         heading: "Keep Screens Smudge-Free",
-        body: "Pocket-sized refillable spray-and-microfiber cleaners safely wipe fingerprints from laptop displays, tablets, and phone screens without harsh disposable wipes.",
+        body: "Pocket-sized refillable spray-and-microfiber cleaners safely wipe fingerprints from laptop displays, tablets, and phone screens without leaving lint.",
       },
       {
         heading: "Standardize Charging Cables",
         body: "Keeping one reliable Type-C cable dedicated to your desk and one in your bag prevents daily cable-hunting.",
       },
+    ],
+    comparisons: [
+      {
+        option: "8.5-inch LCD Writing Pad",
+        bestFor: "Temporary to-do lists, phone call scratchpads, and desk math.",
+        drawback: "No digital sync or backlight in dim rooms.",
+      },
+      {
+        option: "Paper Notebook & Sticky Notes",
+        bestFor: "Permanent meeting archives and colour-coded tabs.",
+        drawback: "Creates ongoing paper clutter on compact desks.",
+      },
+      {
+        option: "Refillable Microfiber Screen Cleaner",
+        bestFor: "Travel pouches, laptops, and matte/glossy monitors.",
+        drawback: "Small fluid bottle needs periodic refilling.",
+      },
+    ],
+    checklist: [
+      "Look for an accidental-erase lock switch on LCD writing pads.",
+      "Use alcohol-free screen cleaner fluid on anti-reflective laptop coatings.",
+      "Wash microfiber sleeves gently with mild soap and air-dry.",
+      "Keep dedicated 1.2m cables for desk vs. travel pouches.",
     ],
     takeaways: [
       "Reusable LCD writing pads replace stacks of disposable sticky notes.",

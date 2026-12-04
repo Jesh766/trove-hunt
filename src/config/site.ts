@@ -28,7 +28,7 @@ export const siteConfig = {
       !rawTrackingId.includes("placeholder"),
   },
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@example.com",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "jayshilthakkar007@gmail.com",
     location: "India",
   },
   navLinks: [
