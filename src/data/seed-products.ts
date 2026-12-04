@@ -10,6 +10,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "benq-screenbar-led-monitor-light",
     asin: "B076VNFZJG",
     category: "desk-setup",
+    subcategory: "Monitor Lighting",
+    useCases: ["work-from-home","desk-setup","study","bedroom-setup"],
+    giftFor: ["colleague","student","brother","friend"],
+    tags: ["monitor","light","lamp","eye-care","usb","glare-free","desk"],
     shortDescription:
       "Asymmetric optical monitor light bar that illuminates your desk without screen glare.",
     fullDescription:
@@ -52,6 +56,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "logitech-mx-master-3s-wireless-mouse",
     asin: "B0B7DSVKB8",
     category: "desk-setup",
+    subcategory: "Keyboards & Mice",
+    useCases: ["work-from-home","desk-setup","productivity"],
+    giftFor: ["colleague","brother","friend"],
+    tags: ["mouse","wireless","ergonomic","bluetooth","usb-c","productivity","laptop"],
     shortDescription:
       "Ergonomic wireless productivity mouse with quiet clicks and MagSpeed electromagnetic scrolling.",
     fullDescription:
@@ -94,6 +102,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "logitech-pebble-keys-2-k380s-bluetooth-keyboard",
     asin: "B0CGCZTYH2",
     category: "desk-setup",
+    subcategory: "Keyboards & Mice",
+    useCases: ["work-from-home","desk-setup","study","travel"],
+    giftFor: ["student","sister","brother","friend"],
+    tags: ["keyboard","bluetooth","multi-device","wireless","compact","laptop","tablet"],
     shortDescription:
       "Slim, minimalist multi-device Bluetooth keyboard with customisable shortcuts and Easy-Switch.",
     fullDescription:
@@ -136,6 +148,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "dyazo-foldable-aluminum-laptop-stand",
     asin: "B099ZXYCWP",
     category: "desk-setup",
+    subcategory: "Laptop Stands",
+    useCases: ["work-from-home","desk-setup","study","travel"],
+    giftFor: ["student","colleague","friend"],
+    tags: ["laptop","stand","riser","aluminum","ergonomic","foldable","portable"],
     shortDescription:
       "6-angle adjustable ventilated aluminum riser for better posture and laptop cooling.",
     fullDescription:
@@ -180,6 +196,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "amazon-echo-dot-5th-gen-smart-speaker",
     asin: "B09B917Z8D",
     category: "trending-gadgets",
+    subcategory: "Smart Speakers",
+    useCases: ["smart-home","bedroom-setup","gift"],
+    giftFor: ["brother","sister","friend","girlfriend","birthday"],
+    tags: ["speaker","smart","alexa","echo","music","bedroom","voice"],
     shortDescription:
       "Compact Alexa smart speaker with improved bass, motion detection, and temperature sensor.",
     fullDescription:
@@ -222,6 +242,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "amazon-fire-tv-stick-hd",
     asin: "B0CQN2BHW8",
     category: "trending-gadgets",
+    subcategory: "Streaming Devices",
+    useCases: ["entertainment","bedroom-setup","travel"],
+    giftFor: ["brother","friend","birthday"],
+    tags: ["tv","streaming","hdmi","alexa","entertainment","smart-tv"],
     shortDescription:
       "Plug-and-play Full HD streaming stick with Alexa Voice Remote and TV controls.",
     fullDescription:
@@ -264,6 +288,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "tp-link-tapo-c200-smart-camera",
     asin: "B07YG7RNF2",
     category: "trending-gadgets",
+    subcategory: "Security Cameras",
+    useCases: ["smart-home","home"],
+    giftFor: ["parents","home"],
+    tags: ["camera","security","wifi","360","night-vision","indoor"],
     shortDescription:
       "Pan-and-tilt indoor 1080p security camera with night vision, motion alerts, and two-way audio.",
     fullDescription:
@@ -306,6 +334,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "dyazo-360-rotating-laptop-stand",
     asin: "B0BVR8ZRSP",
     category: "trending-gadgets",
+    subcategory: "Laptop Stands",
+    useCases: ["work-from-home","desk-setup","productivity"],
+    giftFor: ["colleague","friend"],
+    tags: ["laptop","stand","360","rotating","ergonomic","desk"],
     shortDescription:
       "Height- and angle-adjustable aluminum laptop riser with a 360-degree rotating swivel base.",
     fullDescription:
@@ -348,6 +380,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "portronics-konnect-l-type-c-cable",
     asin: "B09KH58JZR",
     category: "budget-finds",
+    subcategory: "Cables & Adapters",
+    useCases: ["charging","budget","study","travel"],
+    giftFor: ["student","friend"],
+    tags: ["cable","usb-c","type-c","charging","fast-charge","budget"],
     shortDescription:
       "Durable 1.2-metre 3A fast charging and data sync USB Type-C cable for everyday carry.",
     fullDescription:
@@ -391,6 +427,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "anker-nano-20w-usb-c-charger-2-pack",
     asin: "B0B7BBVFKG",
     category: "tech-accessories",
+    subcategory: "Fast Chargers",
+    useCases: ["charging","travel","work-from-home"],
+    giftFor: ["brother","friend","traveler"],
+    tags: ["charger","20w","usb-c","pd","fast-charger","adapter","compact"],
     shortDescription:
       "2-pack of pocket-sized 20W PowerPort PD USB-C wall adapters for fast charging.",
     fullDescription:
@@ -432,6 +472,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "ambrane-stylo-n20-20000mah-power-bank",
     asin: "B0DZHJT3JB",
     category: "tech-accessories",
+    subcategory: "Power Banks",
+    useCases: ["charging","travel","commute","college"],
+    giftFor: ["brother","sister","student","friend","birthday"],
+    tags: ["power-bank","20000mah","charging","type-c","travel","battery"],
     shortDescription:
       "20000mAh high-capacity power bank with 22.5W fast charging and built-in Type-C cable.",
     fullDescription:
@@ -474,6 +518,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "sandisk-ultra-128gb-dual-drive-type-c",
     asin: "B0819ZZK5K",
     category: "tech-accessories",
+    subcategory: "Storage & Drives",
+    useCases: ["study","work-from-home","travel"],
+    giftFor: ["student","colleague","brother"],
+    tags: ["pendrive","flash-drive","128gb","usb-c","storage","backup"],
     shortDescription:
       "2-in-1 USB-C and USB-A flash drive for moving files between phones and laptops.",
     fullDescription:
@@ -515,6 +563,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "caresmith-bloom-4-in-1-trimmer",
     asin: "B09Q5YTT39",
     category: "personal-care",
+    subcategory: "Grooming & Trimmers",
+    useCases: ["grooming","self-care","travel","gift"],
+    giftFor: ["sister","girlfriend","friend","birthday"],
+    tags: ["trimmer","grooming","women","rechargeable","face","body"],
     shortDescription:
       "Rechargeable 4-in-1 grooming kit with dedicated body, face, and eyebrow trimmer heads.",
     fullDescription:
@@ -556,6 +608,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "oneplus-bullets-wireless-z2",
     asin: "B0B9XW8273",
     category: "tech-accessories",
+    subcategory: "Audio & Earphones",
+    useCases: ["commute","college","fitness","travel"],
+    giftFor: ["brother","student","friend","birthday"],
+    tags: ["earphones","wireless","bluetooth","neckband","audio","music","gym"],
     shortDescription:
       "Fast-charging Bluetooth neckband with 12.4mm bass drivers and IP55 sweat resistance.",
     fullDescription:
@@ -600,6 +656,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "agaro-royal-handheld-milk-frother",
     asin: "B0CDKZ3D2K",
     category: "home-kitchen",
+    subcategory: "Coffee & Tea",
+    useCases: ["kitchen","coffee","hostel","gift"],
+    giftFor: ["friend","sister","girlfriend","coffee-lover"],
+    tags: ["frother","milk","coffee","matcha","latte","kitchen","usb"],
     shortDescription:
       "USB rechargeable 3-speed handheld frother with stainless whisks for coffee and matcha.",
     fullDescription:
@@ -642,6 +702,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "prestige-pkoss-1-5l-electric-kettle",
     asin: "B01MQZ7J8K",
     category: "home-kitchen",
+    subcategory: "Electric Kettles",
+    useCases: ["kitchen","hostel","coffee"],
+    giftFor: ["student","home"],
+    tags: ["kettle","electric","1.5l","tea","coffee","kitchen","stainless-steel"],
     shortDescription:
       "1500W stainless steel electric kettle with 360-degree swivel base and auto shut-off.",
     fullDescription:
@@ -684,6 +748,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "pigeon-mini-handy-chopper-3-blades",
     asin: "B01LWYDEQ7",
     category: "home-kitchen",
+    subcategory: "Prep Tools",
+    useCases: ["kitchen","cooking","budget"],
+    giftFor: ["home","student"],
+    tags: ["chopper","kitchen","vegetables","manual","cooking","budget"],
     shortDescription:
       "Manual pull-cord vegetable chopper with 3 stainless steel blades for quick meal prep.",
     fullDescription:
@@ -726,6 +794,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "milton-thermosteel-flip-lid-flask-1000ml",
     asin: "B00MIYM0VS",
     category: "home-kitchen",
+    subcategory: "Insulated Flasks",
+    useCases: ["travel","kitchen","commute","work-from-home"],
+    giftFor: ["brother","colleague","friend"],
+    tags: ["flask","bottle","1000ml","insulated","thermosteel","hot","cold"],
     shortDescription:
       "Double-walled vacuum insulated 1-litre stainless steel flask for hot or cold drinks.",
     fullDescription:
@@ -769,6 +841,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "instacuppa-portable-electric-kettle-500ml",
     asin: "B0BR4744WH",
     category: "viral-products",
+    subcategory: "Travel Gadgets",
+    useCases: ["travel","hostel","coffee","work-from-home"],
+    giftFor: ["sister","friend","traveler","student"],
+    tags: ["kettle","portable","travel","500ml","tea","coffee","compact"],
     shortDescription:
       "Travel-sized cool-touch electric kettle & thermos with preset temperature controls.",
     fullDescription:
@@ -810,6 +886,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "portronics-ruffpad-8-5e-lcd-writing-pad",
     asin: "B09GF6JBZN",
     category: "viral-products",
+    subcategory: "Study & Desk",
+    useCases: ["study","desk-setup","budget","gift"],
+    giftFor: ["student","brother","sister","kids"],
+    tags: ["writing-pad","lcd","notes","desk","study","paperless","budget"],
     shortDescription:
       "Paperless 8.5-inch pressure-sensitive LCD slate with one-tap erase and lock switch.",
     fullDescription:
@@ -851,6 +931,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "wipro-garnet-6w-led-table-lamp",
     asin: "B07TQTSQZ9",
     category: "viral-products",
+    subcategory: "Desk Lighting",
+    useCases: ["study","bedroom-setup","desk-setup","budget"],
+    giftFor: ["student","sister","friend"],
+    tags: ["lamp","led","table-lamp","study","bedroom","dimming","desk"],
     shortDescription:
       "Flexible-neck touch desk lamp with 3-grade dimming and 3 colour temperature modes.",
     fullDescription:
@@ -892,6 +976,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "portronics-sounddrum-1-bluetooth-speaker",
     asin: "B097D69GJ1",
     category: "viral-products",
+    subcategory: "Compact Audio",
+    useCases: ["bedroom-setup","travel","college","gift"],
+    giftFor: ["brother","friend","student","birthday"],
+    tags: ["speaker","bluetooth","portable","12w","audio","music","fm"],
     shortDescription:
       "Compact 12W TWS cylindrical Bluetooth 5.3 speaker with 360° sound, USB drive, and Type-C charging.",
     fullDescription:
@@ -935,6 +1023,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "amazon-kindle-11th-gen-16gb",
     asin: "B09SWW583J",
     category: "lifestyle-finds",
+    subcategory: "Reading & E-Ink",
+    useCases: ["reading","travel","bedroom-setup","gift"],
+    giftFor: ["girlfriend","sister","brother","friend","birthday"],
+    tags: ["kindle","ereader","books","reading","e-ink","gift"],
     shortDescription:
       "Glare-free 300 ppi e-reader with adjustable front light, USB-C, and weeks of battery life.",
     fullDescription:
@@ -977,6 +1069,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "borosil-hydra-trek-vacuum-flask-700ml",
     asin: "B07DFQ7M98",
     category: "lifestyle-finds",
+    subcategory: "Hydration & Carry",
+    useCases: ["fitness","travel","commute","college"],
+    giftFor: ["brother","sister","friend","fitness"],
+    tags: ["bottle","flask","700ml","insulated","gym","water","stainless-steel"],
     shortDescription:
       "304 stainless steel double-wall insulated bottle with wide mouth for gym and travel.",
     fullDescription:
@@ -1018,6 +1114,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "wakefit-hollow-fibre-sleeping-pillow-set-of-2",
     asin: "B07L6GZYDV",
     category: "lifestyle-finds",
+    subcategory: "Sleep & Comfort",
+    useCases: ["bedroom-setup","home"],
+    giftFor: ["home","parents"],
+    tags: ["pillow","sleep","bedroom","bedding","comfort"],
     shortDescription:
       "Adjustable-loft breathable microfibre pillows with zippered inner cover.",
     fullDescription:
@@ -1061,6 +1161,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "philips-bt3231-15-beard-trimmer",
     asin: "B0BQM21FBL",
     category: "personal-care",
+    subcategory: "Grooming & Trimmers",
+    useCases: ["grooming","self-care","travel","gift"],
+    giftFor: ["brother","boyfriend","friend","birthday"],
+    tags: ["trimmer","beard","grooming","men","cordless","gift"],
     shortDescription:
       "Cordless DuraPower beard trimmer with 20 lock-in length settings and Lift & Trim comb.",
     fullDescription:
@@ -1102,6 +1206,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "agaro-cosmic-plus-sonic-electric-toothbrush",
     asin: "B08CRVGFG8",
     category: "personal-care",
+    subcategory: "Oral Care",
+    useCases: ["self-care","grooming","travel"],
+    giftFor: ["brother","sister","friend"],
+    tags: ["toothbrush","electric","sonic","oral-care","usb","waterproof"],
     shortDescription:
       "USB rechargeable sonic toothbrush with 5 brushing modes and 2-minute smart timer.",
     fullDescription:
@@ -1143,6 +1251,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "lifelong-llm270-electric-handheld-massager",
     asin: "B08CDZ3M5K",
     category: "personal-care",
+    subcategory: "Body Massagers",
+    useCases: ["self-care","recovery","work-from-home"],
+    giftFor: ["parents","friend","colleague"],
+    tags: ["massager","body","neck","back","relief","recovery"],
     shortDescription:
       "Corded deep-tissue handheld body massager with interchangeable massage heads.",
     fullDescription:
@@ -1186,6 +1298,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "portronics-swipe-2-screen-cleaner-duster",
     asin: "B0C7W1PM1N",
     category: "budget-finds",
+    subcategory: "Screen Care",
+    useCases: ["desk-maintenance","budget","travel","study"],
+    giftFor: ["student","colleague","friend"],
+    tags: ["screen-cleaner","microfiber","laptop","phone","desk","budget"],
     shortDescription:
       "Pocket-sized refillable spray & microfiber wipe bottle for phones, laptops, and glasses.",
     fullDescription:
@@ -1227,6 +1343,10 @@ export const SEED_PRODUCTS: Product[] = [
     slug: "amazon-basics-digital-kitchen-scale",
     asin: "B06X9NQ8GX",
     category: "budget-finds",
+    subcategory: "Kitchen Tools",
+    useCases: ["kitchen","cooking","fitness","budget"],
+    giftFor: ["coffee-lover","fitness","home"],
+    tags: ["scale","kitchen","digital","coffee","baking","meal-prep","budget"],
     shortDescription:
       "Compact stainless-steel platform food scale with tare function and clear LCD display.",
     fullDescription:

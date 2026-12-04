@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { CATEGORIES } from "@/data/categories";
+import { CATEGORIES, USE_CASE_FILTERS } from "@/data/categories";
 import { Product, CategorySlug } from "@/types/product";
 import { ProductCard } from "@/components/ProductCard";
 
@@ -25,6 +25,7 @@ export function CatalogueBrowser({
 }: CatalogueBrowserProps) {
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<CategorySlug | "all">(initialCategory);
+  const [useCase, setUseCase] = useState<string>("all");
   const [filter, setFilter] = useState<
     "all" | "trending" | "featured" | "viral" | "budget"
   >(initialFilter);
@@ -33,10 +34,7 @@ export function CatalogueBrowser({
   );
 
   const hasVerifiedPrices = useMemo(
-    () =>
-      initialProducts.some(
-        (p) => p.price !== null && p.price > 0
-      ),
+    () => initialProducts.some((p) => p.price !== null && p.price > 0),
     [initialProducts]
   );
 
@@ -45,6 +43,14 @@ export function CatalogueBrowser({
 
     if (category !== "all") {
       list = list.filter((p) => p.category === category);
+    }
+
+    if (useCase !== "all") {
+      list = list.filter(
+        (p) =>
+          p.useCases.includes(useCase) ||
+          (useCase === "gift" && p.giftFor.length > 0)
+      );
     }
 
     if (filter === "trending") {
@@ -62,24 +68,22 @@ export function CatalogueBrowser({
       list = list.filter(
         (p) =>
           p.name.toLowerCase().includes(q) ||
-          p.shortDescription.toLowerCase().includes(q)
+          p.shortDescription.toLowerCase().includes(q) ||
+          p.subcategory.toLowerCase().includes(q) ||
+          p.tags.some((t) => t.toLowerCase().includes(q))
       );
     }
 
     if (sort === "price-asc") {
       list.sort((a, b) => {
-        if (a.price !== null && b.price !== null) {
-          return a.price - b.price;
-        }
+        if (a.price !== null && b.price !== null) return a.price - b.price;
         if (a.price !== null) return -1;
         if (b.price !== null) return 1;
         return 0;
       });
     } else if (sort === "price-desc") {
       list.sort((a, b) => {
-        if (a.price !== null && b.price !== null) {
-          return b.price - a.price;
-        }
+        if (a.price !== null && b.price !== null) return b.price - a.price;
         if (a.price !== null) return -1;
         if (b.price !== null) return 1;
         return 0;
@@ -92,11 +96,12 @@ export function CatalogueBrowser({
     }
 
     return list;
-  }, [initialProducts, category, filter, query, sort]);
+  }, [initialProducts, category, useCase, filter, query, sort]);
 
   const resetAll = () => {
     setQuery("");
     if (!lockCategory) setCategory("all");
+    setUseCase("all");
     setFilter("all");
     setSort("newest");
   };
@@ -104,6 +109,7 @@ export function CatalogueBrowser({
   const hasActiveFilters =
     query.trim() !== "" ||
     (!lockCategory && category !== "all") ||
+    useCase !== "all" ||
     filter !== "all" ||
     sort !== "newest";
 
@@ -119,7 +125,7 @@ export function CatalogueBrowser({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search products by name or keyword..."
+              placeholder="Search products, subcategories, or tags..."
               aria-label="Search products"
               className="w-full rounded-full border border-hairline-strong bg-canvas pl-10 pr-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
             />
@@ -144,6 +150,21 @@ export function CatalogueBrowser({
             </select>
           )}
 
+          {/* Use Case Dropdown */}
+          <select
+            value={useCase}
+            onChange={(e) => setUseCase(e.target.value)}
+            aria-label="Filter by use case"
+            className="rounded-full border border-hairline-strong bg-canvas px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+          >
+            <option value="all">All Use Cases</option>
+            {USE_CASE_FILTERS.map((uc) => (
+              <option key={uc.id} value={uc.id}>
+                {uc.label}
+              </option>
+            ))}
+          </select>
+
           {/* Sort Dropdown */}
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="w-4 h-4 text-ink-muted hidden sm:block" />
@@ -157,10 +178,10 @@ export function CatalogueBrowser({
             >
               <option value="newest">Sort: Newest</option>
               <option value="price-asc" disabled={!hasVerifiedPrices}>
-                Price: Low to High {!hasVerifiedPrices ? "(No verified prices)" : ""}
+                Price: Low to High {!hasVerifiedPrices ? "(Check on Amazon.in)" : ""}
               </option>
               <option value="price-desc" disabled={!hasVerifiedPrices}>
-                Price: High to Low {!hasVerifiedPrices ? "(No verified prices)" : ""}
+                Price: High to Low {!hasVerifiedPrices ? "(Check on Amazon.in)" : ""}
               </option>
             </select>
           </div>
@@ -172,10 +193,10 @@ export function CatalogueBrowser({
             {(
               [
                 { id: "all", label: "All Finds" },
-                { id: "trending", label: "Trending" },
+                { id: "trending", label: "Editor's Picks" },
                 { id: "featured", label: "Featured" },
-                { id: "viral", label: "Viral" },
-                { id: "budget", label: "Budget Picks" },
+                { id: "viral", label: "Spotlight" },
+                { id: "budget", label: "Value Picks" },
               ] as const
             ).map((pill) => {
               const active = filter === pill.id;

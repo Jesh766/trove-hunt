@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Flame, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { ProductVisual } from "@/components/ProductVisual";
 import { CATEGORY_MAP } from "@/data/categories";
 import { Product } from "@/types/product";
@@ -47,18 +47,17 @@ export function ProductCard({ product }: ProductCardProps) {
           className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
 
-        {/* Top-left Status Label */}
+        {/* Top-left Editorial Label */}
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          {product.isTrending && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-dark/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-medium text-canvas">
-              <Flame className="w-3 h-3 text-amber-300" />
-              Trending
-            </span>
-          )}
-          {!product.isTrending && product.isFeatured && (
+          {product.isFeatured && (
             <span className="inline-flex items-center gap-1 rounded-full bg-surface/95 backdrop-blur-sm border border-hairline px-2.5 py-1 text-[11px] font-medium text-ink">
               <Sparkles className="w-3 h-3 text-accent" />
               Featured
+            </span>
+          )}
+          {!product.isFeatured && product.isTrending && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-dark/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-medium text-canvas">
+              Editor&apos;s Pick
             </span>
           )}
         </div>

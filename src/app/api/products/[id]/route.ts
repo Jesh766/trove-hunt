@@ -7,6 +7,38 @@ interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
+const ALLOWED_PATCH_KEYS: (keyof ProductInput)[] = [
+  "name",
+  "slug",
+  "asin",
+  "category",
+  "subcategory",
+  "useCases",
+  "giftFor",
+  "tags",
+  "shortDescription",
+  "fullDescription",
+  "features",
+  "pros",
+  "cons",
+  "amazonProductUrl",
+  "affiliateUrl",
+  "imageUrl",
+  "price",
+  "originalPrice",
+  "currency",
+  "availability",
+  "rating",
+  "reviewCount",
+  "isFeatured",
+  "isTrending",
+  "isViral",
+  "isPopularThisWeek",
+  "isBudgetFind",
+  "lastVerified",
+  "verificationStatus",
+];
+
 export async function PATCH(request: NextRequest, context: RouteContext) {
   const authenticated = await isAdminAuthenticated();
   if (!authenticated) {
@@ -15,8 +47,16 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
   try {
     const { id } = await context.params;
-    const body = (await request.json()) as Partial<ProductInput>;
-    const updated = await updateProduct(id, body);
+    const rawBody = (await request.json()) as Record<string, unknown>;
+    const sanitized: Partial<ProductInput> = {};
+
+    for (const key of ALLOWED_PATCH_KEYS) {
+      if (key in rawBody) {
+        (sanitized as Record<string, unknown>)[key] = rawBody[key];
+      }
+    }
+
+    const updated = await updateProduct(id, sanitized);
 
     if (!updated) {
       return NextResponse.json({ error: "Product not found." }, { status: 404 });

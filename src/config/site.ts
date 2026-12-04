@@ -33,8 +33,8 @@ export const siteConfig = {
   },
   navLinks: [
     { label: "Discover", href: "/discover" },
+    { label: "Trove AI", href: "/assistant" },
     { label: "Guides", href: "/guides" },
-    { label: "Trending", href: "/discover?filter=trending" },
     { label: "Desk Setup", href: "/category/desk-setup" },
     { label: "Budget Finds", href: "/category/budget-finds" },
     { label: "About", href: "/about" },
@@ -42,9 +42,9 @@ export const siteConfig = {
   footerLinks: {
     explore: [
       { label: "All Discoveries", href: "/discover" },
+      { label: "Trove AI Assistant", href: "/assistant" },
       { label: "Buying Guides", href: "/guides" },
-      { label: "Trending Gadgets", href: "/category/trending-gadgets" },
-      { label: "Viral Products", href: "/category/viral-products" },
+      { label: "Smart Home & Gadgets", href: "/category/trending-gadgets" },
       { label: "Desk Setup", href: "/category/desk-setup" },
       { label: "Home & Kitchen", href: "/category/home-kitchen" },
     ],

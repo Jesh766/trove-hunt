@@ -15,6 +15,8 @@ export interface CategoryInfo {
   name: string;
   description: string;
   eyebrow: string;
+  subcategories: string[];
+  useCases: string[];
 }
 
 export interface Product {
@@ -23,6 +25,10 @@ export interface Product {
   slug: string;
   asin: string | null;
   category: CategorySlug;
+  subcategory: string;
+  useCases: string[];
+  giftFor: string[];
+  tags: string[];
   shortDescription: string;
   fullDescription: string;
   features: string[];
@@ -52,6 +58,8 @@ export type ProductInput = Omit<Product, "id" | "dateAdded">;
 export interface ProductFilterOptions {
   query?: string;
   category?: CategorySlug | "all";
+  subcategory?: string;
+  useCase?: string;
   filter?: "all" | "trending" | "featured" | "viral" | "budget";
   sort?: "newest" | "price-asc" | "price-desc";
 }

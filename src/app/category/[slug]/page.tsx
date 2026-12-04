@@ -63,6 +63,18 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
             {category.description}
           </p>
+          {category.subcategories.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {category.subcategories.map((sub) => (
+                <span
+                  key={sub}
+                  className="rounded-full bg-subtle border border-hairline px-3 py-1 text-[11px] font-medium text-ink-secondary"
+                >
+                  {sub}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Category Quick Switcher */}

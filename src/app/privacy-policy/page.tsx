@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `Privacy Policy for ${siteConfig.name}.`,
+  description: `Privacy Policy for ${siteConfig.name}, including Trove AI shopping assistant data practices.`,
 };
 
 export default function PrivacyPolicyPage() {
@@ -32,8 +32,8 @@ export default function PrivacyPolicyPage() {
               {siteConfig.name} ({siteConfig.url}) is an informational product
               discovery and buying-guide website. We respect your privacy and
               keep data collection minimal. You can browse all product pages,
-              categories, and buying guides without creating an account or
-              signing in.
+              categories, buying guides, and use Trove AI without creating an
+              account.
             </p>
           </section>
 
@@ -52,22 +52,39 @@ export default function PrivacyPolicyPage() {
 
           <section className="space-y-2">
             <h2 className="text-lg font-semibold text-ink">
-              3. Server Logs &amp; Essential Cookies
+              3. Trove AI Shopping Assistant
             </h2>
             <p>
-              Like most websites hosted on modern cloud infrastructure, standard
+              When you use Trove AI on {siteConfig.name}, your shopping query is
+              processed on our server to match relevant items from our product
+              catalogue. Conversation history is kept only in your current
+              browser session and is cleared when you refresh or start a new
+              conversation. Please avoid entering sensitive personal data (such
+              as phone numbers, addresses, or payment details) into the
+              assistant. If an external AI model provider is enabled on the
+              server, only your shopping prompt and matched catalogue facts are
+              sent to generate the reply.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-semibold text-ink">
+              4. Server Logs &amp; Essential Cookies
+            </h2>
+            <p>
+              Like most websites hosted on cloud infrastructure, standard
               technical request metadata (such as IP address, browser user
               agent, and requested URLs) may be processed temporarily by our
-              hosting provider for security, reliability, and diagnostics. Public
-              visitors do not receive advertising or tracking cookies from{" "}
-              {siteConfig.name}; session cookies are used strictly for
+              hosting provider for security, rate limiting, and diagnostics.
+              Public visitors do not receive advertising or tracking cookies
+              from {siteConfig.name}; session cookies are used strictly for
               authenticated site administration.
             </p>
           </section>
 
           <section className="space-y-2">
             <h2 className="text-lg font-semibold text-ink">
-              4. Outbound Links to Amazon.in &amp; Planned Affiliate Links
+              5. Outbound Links to Amazon.in &amp; Planned Affiliate Links
             </h2>
             <p>
               Clicking &ldquo;View on Amazon.in&rdquo; directs you to
@@ -81,7 +98,7 @@ export default function PrivacyPolicyPage() {
 
           <section className="space-y-2">
             <h2 className="text-lg font-semibold text-ink">
-              5. Your Choices &amp; Contact
+              6. Your Choices &amp; Contact
             </h2>
             <p>
               You can control or block cookies through your browser settings at

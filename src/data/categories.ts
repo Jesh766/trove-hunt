@@ -2,60 +2,112 @@ import { CategoryInfo, CategorySlug } from "@/types/product";
 
 export const CATEGORIES: CategoryInfo[] = [
   {
-    slug: "trending-gadgets",
-    name: "Trending Gadgets",
-    eyebrow: "Clever Hardware",
+    slug: "desk-setup",
+    name: "Desk Setup & Productivity",
+    eyebrow: "Workspace Craft",
     description:
-      "Smart everyday tools and compact hardware currently capturing attention across creator desks and tech feeds.",
+      "Monitor lighting, ergonomic laptop risers, and multi-device keyboards and mice for calmer, focused desks.",
+    subcategories: [
+      "Monitor Lighting",
+      "Laptop Stands",
+      "Keyboards & Mice",
+    ],
+    useCases: ["work-from-home", "study", "desk-setup", "productivity"],
+  },
+  {
+    slug: "trending-gadgets",
+    name: "Smart Home & Gadgets",
+    eyebrow: "Connected Living",
+    description:
+      "Smart speakers, streaming sticks, indoor security cameras, and practical desk hardware.",
+    subcategories: [
+      "Smart Speakers",
+      "Streaming Devices",
+      "Security Cameras",
+      "Laptop Stands",
+    ],
+    useCases: ["smart-home", "entertainment", "bedroom-setup", "work-from-home"],
   },
   {
     slug: "tech-accessories",
-    name: "Tech Accessories",
+    name: "Tech & Charging Accessories",
     eyebrow: "Daily Carry & Power",
     description:
-      "Precision-built chargers, docks, and minimalist carry essentials designed to declutter your devices.",
+      "USB-C fast chargers, high-capacity power banks, dual-connector storage, and wireless earphones.",
+    subcategories: [
+      "Fast Chargers",
+      "Power Banks",
+      "Storage & Drives",
+      "Audio & Earphones",
+    ],
+    useCases: ["travel", "commute", "college", "charging"],
   },
   {
     slug: "home-kitchen",
     name: "Home & Kitchen",
-    eyebrow: "Elevated Rituals",
+    eyebrow: "Daily Rituals",
     description:
-      "Thoughtful kitchen upgrades and tactile home objects that turn daily routines into quiet moments.",
+      "Milk frothers, electric kettles, compact choppers, and insulated flasks for everyday Indian kitchens.",
+    subcategories: [
+      "Coffee & Tea",
+      "Electric Kettles",
+      "Prep Tools",
+      "Insulated Flasks",
+    ],
+    useCases: ["kitchen", "coffee", "cooking", "hostel"],
   },
   {
     slug: "lifestyle-finds",
-    name: "Lifestyle Finds",
+    name: "Lifestyle & Everyday Essentials",
     eyebrow: "Modern Living",
     description:
-      "Well-crafted travel, wellness, and living companions that balance utility with understated design.",
-  },
-  {
-    slug: "desk-setup",
-    name: "Desk Setup",
-    eyebrow: "Workspace Craft",
-    description:
-      "Lighting, cable architecture, and tactile desk tools for calmer, sharper focus.",
+      "Glare-free e-readers, insulated hydration bottles, and adjustable-loft pillows for daily comfort.",
+    subcategories: [
+      "Reading & E-Ink",
+      "Hydration & Carry",
+      "Sleep & Comfort",
+    ],
+    useCases: ["reading", "travel", "bedroom-setup", "fitness"],
   },
   {
     slug: "personal-care",
-    name: "Personal Care",
-    eyebrow: "Clean & Considered",
+    name: "Personal Care & Grooming",
+    eyebrow: "Self-Care Tools",
     description:
-      "Compact grooming, hygiene, and self-care devices built with clean materials and quiet performance.",
+      "Beard and body trimmers, sonic electric toothbrushes, and handheld massagers for daily routines.",
+    subcategories: [
+      "Grooming & Trimmers",
+      "Oral Care",
+      "Body Massagers",
+    ],
+    useCases: ["grooming", "self-care", "recovery", "travel"],
   },
   {
     slug: "budget-finds",
-    name: "Budget Finds",
-    eyebrow: "High-Value Picks",
+    name: "Everyday Value Finds",
+    eyebrow: "Practical Essentials",
     description:
-      "Clever, surprisingly well-made everyday essentials that deliver outsized utility without the markup.",
+      "Compact, functional everyday tools including Type-C cables, screen cleaners, and digital kitchen scales.",
+    subcategories: [
+      "Cables & Adapters",
+      "Screen Care",
+      "Kitchen Tools",
+    ],
+    useCases: ["budget", "desk-maintenance", "kitchen", "college"],
   },
   {
     slug: "viral-products",
-    name: "Viral Products",
-    eyebrow: "Internet Favorites",
+    name: "Editor's Spotlight",
+    eyebrow: "Curated Picks",
     description:
-      "Standout finds people keep sharing, unboxing, and recommending — curated for everyday usefulness.",
+      "Clever, practical finds—from portable travel kettles and LCD writing pads to study lamps and compact speakers.",
+    subcategories: [
+      "Travel Gadgets",
+      "Study & Desk",
+      "Desk Lighting",
+      "Compact Audio",
+    ],
+    useCases: ["gift", "travel", "study", "bedroom-setup"],
   },
 ];
 
@@ -66,3 +118,12 @@ export const CATEGORY_MAP: Record<CategorySlug, CategoryInfo> = Object.fromEntri
 export function getCategoryBySlug(slug: string): CategoryInfo | undefined {
   return CATEGORIES.find((c) => c.slug === slug);
 }
+
+export const USE_CASE_FILTERS = [
+  { id: "work-from-home", label: "Work From Home" },
+  { id: "gift", label: "Gift Ideas" },
+  { id: "study", label: "Study & College" },
+  { id: "travel", label: "Travel" },
+  { id: "kitchen", label: "Kitchen & Coffee" },
+  { id: "bedroom-setup", label: "Bedroom Setup" },
+] as const;
