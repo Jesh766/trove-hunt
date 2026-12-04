@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -15,6 +14,7 @@ import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ProductCard, formatInr } from "@/components/ProductCard";
+import { ProductVisual } from "@/components/ProductVisual";
 import { siteConfig } from "@/config/site";
 import { CATEGORY_MAP } from "@/data/categories";
 import { getAllProducts, getProductBySlug } from "@/lib/products-store";
@@ -123,13 +123,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           {/* Left: Product Image */}
           <div className="lg:col-span-6 lg:sticky lg:top-24">
             <div className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden border border-hairline bg-subtle">
-              <Image
-                src={imageSrc}
+              <ProductVisual
+                src={product.imageUrl}
                 alt={product.name}
-                fill
+                category={product.category}
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                variant="detail"
               />
             </div>
           </div>

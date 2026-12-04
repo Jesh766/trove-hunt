@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Flame, Sparkles } from "lucide-react";
+import { ProductVisual } from "@/components/ProductVisual";
 import { CATEGORY_MAP } from "@/data/categories";
 import { Product } from "@/types/product";
 
@@ -19,7 +19,6 @@ export function formatInr(amount: number): string {
 export function ProductCard({ product }: ProductCardProps) {
   const category = CATEGORY_MAP[product.category];
   const hasVerifiedPrice = product.price !== null && product.price > 0;
-  const imageSrc = product.imageUrl || "/images/product-placeholder.svg";
 
   const discountPercent =
     hasVerifiedPrice &&
@@ -39,12 +38,13 @@ export function ProductCard({ product }: ProductCardProps) {
         href={`/product/${product.slug}`}
         className="relative aspect-[4/3] w-full bg-subtle overflow-hidden block"
       >
-        <Image
-          src={imageSrc}
+        <ProductVisual
+          src={product.imageUrl}
           alt={product.name}
-          fill
+          category={product.category}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          variant="card"
+          className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
 
         {/* Top-left Status Label */}

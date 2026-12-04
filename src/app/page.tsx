@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, Sparkles } from "lucide-react";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ProductCard } from "@/components/ProductCard";
+import { ProductVisual } from "@/components/ProductVisual";
 import { SectionHeader } from "@/components/SectionHeader";
 import { CATEGORIES } from "@/data/categories";
 import { GUIDES } from "@/data/guides";
@@ -110,13 +110,14 @@ export default async function HomePage() {
                       href={`/product/${heroPicks[0].slug}`}
                       className="group col-span-2 relative aspect-[16/9] rounded-2xl overflow-hidden border border-hairline bg-subtle"
                     >
-                      <Image
-                        src={heroPicks[0].imageUrl || "/images/product-placeholder.svg"}
+                      <ProductVisual
+                        src={heroPicks[0].imageUrl}
                         alt={heroPicks[0].name}
-                        fill
+                        category={heroPicks[0].category}
                         priority
                         sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        variant="hero"
+                        className="transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark/75 via-dark/25 to-transparent p-5 flex items-end justify-between gap-4">
                         <div>
@@ -140,12 +141,13 @@ export default async function HomePage() {
                       href={`/product/${item.slug}`}
                       className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-hairline bg-subtle"
                     >
-                      <Image
-                        src={item.imageUrl || "/images/product-placeholder.svg"}
+                      <ProductVisual
+                        src={item.imageUrl}
                         alt={item.name}
-                        fill
+                        category={item.category}
                         sizes="(max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        variant="hero"
+                        className="transition-transform duration-500 group-hover:scale-[1.04]"
                       />
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark/75 via-dark/20 to-transparent p-4">
                         <p className="text-xs sm:text-sm font-medium text-white line-clamp-1">
