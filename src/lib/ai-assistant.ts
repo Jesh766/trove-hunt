@@ -184,6 +184,55 @@ function buildLocalCatalogueReply(
   };
 }
 
+let cachedGeminiModel: { name: string; expiresAt: number } | null = null;
+
+async function resolveGeminiModel(apiKey: string): Promise<string[]> {
+  if (process.env.GEMINI_MODEL) {
+    return [process.env.GEMINI_MODEL.trim()];
+  }
+
+  if (cachedGeminiModel && Date.now() < cachedGeminiModel.expiresAt) {
+    return [cachedGeminiModel.name];
+  }
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
+    );
+    if (res.ok) {
+      const data = await res.json();
+      const models: { name?: string; supportedGenerationMethods?: string[] }[] =
+        Array.isArray(data?.models) ? data.models : [];
+
+      const supported = models
+        .filter(
+          (m) =>
+            typeof m.name === "string" &&
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes("generateContent")
+        )
+        .map((m) => m.name!.replace(/^models\//, ""));
+
+      const flashModel =
+        supported.find((n) => n.includes("flash") && !n.includes("lite")) ||
+        supported.find((n) => n.includes("flash")) ||
+        supported[0];
+
+      if (flashModel) {
+        cachedGeminiModel = {
+          name: flashModel,
+          expiresAt: Date.now() + 60 * 60_000,
+        };
+        return [flashModel];
+      }
+    }
+  } catch {
+    // Fall back to static candidates
+  }
+
+  return ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest"];
+}
+
 async function tryGeminiSynthesis(
   query: string,
   history: AssistantMessage[],
@@ -214,9 +263,7 @@ async function tryGeminiSynthesis(
     `CATALOGUE_FACTS: ${JSON.stringify(catalogueFacts)}`,
   ].join("\n");
 
-  const modelsToTry = process.env.GEMINI_MODEL
-    ? [process.env.GEMINI_MODEL]
-    : ["gemini-2.5-flash", "gemini-2.0-flash"];
+  const modelsToTry = await resolveGeminiModel(apiKey);
 
   const recentTurns = history
     .slice(-4)
