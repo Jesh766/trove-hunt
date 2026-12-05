@@ -70,7 +70,7 @@ const EMPTY_FORM: FormState = {
   name: "",
   slug: "",
   asin: "",
-  category: "trending-gadgets",
+  category: "smart-home-gadgets",
   subcategory: "",
   useCasesText: "",
   giftForText: "",
@@ -1022,7 +1022,7 @@ export function AdminDashboardClient({
                 <div className="flex flex-wrap gap-4 text-xs font-medium text-ink">
                   {(
                     [
-                      ["isTrending", "Editor's Pick"],
+                      ["isTrending", "Selected"],
                       ["isFeatured", "Featured"],
                       ["isViral", "Spotlight"],
                       ["isPopularThisWeek", "Everyday Pick"],

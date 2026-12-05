@@ -82,7 +82,7 @@ export const GUIDES: GuideArticle[] = [
       "Verify whether a USB wall adapter is included or if you will power it via your monitor/hub.",
     ],
     factsToCheck: ["Supported monitor bezel thickness range on the Amazon.in listing","Power requirement (5V USB port vs dedicated wall adapter)","Whether a wireless dimmer puck or inline wired switch is included"],
-    sources: [{"label":"BenQ ScreenBar Official Product Specifications","url":"https://www.benq.com/en-in/lighting/monitor-light/screenbar.html"},{"label":"Amazon.in — Monitor Light Bars Category","url":"https://www.amazon.in/s?k=monitor+light+bar"}],
+    sources: [{"label":"BenQ ScreenBar Official Product Page","url":"https://www.benq.com/en-in/lighting/monitor-light/screenbar.html"}],
     takeaways: [
       "Prioritize asymmetric beam optics to avoid screen reflections.",
       "Measure your monitor bezel thickness and webcam placement before ordering.",
@@ -138,7 +138,7 @@ export const GUIDES: GuideArticle[] = [
       "Budget for an external keyboard and mouse if you don't already own them.",
     ],
     factsToCheck: ["Maximum supported laptop size and load capacity in kg","Folded dimensions and weight if carrying in a daily backpack","Base footprint if using a 360-degree rotating stand on a narrow desk"],
-    sources: [{"label":"Dyazo Official Laptop Stands","url":"https://dyazo.in/"},{"label":"Amazon.in — Laptop Stands Category","url":"https://www.amazon.in/s?k=laptop+stand+aluminum"}],
+    sources: [],
     takeaways: [
       "Aim to align the top edge of your screen near eye height.",
       "Open-frame aluminum stands help passive airflow under the laptop chassis.",
@@ -193,8 +193,8 @@ export const GUIDES: GuideArticle[] = [
       "Match cable connectors (USB-C to USB-C vs USB-A to USB-C) to your adapter.",
       "Check airline carry-on Wh limits (under 100Wh) if flying with high-capacity power banks.",
     ],
-    factsToCheck: ["BIS (Bureau of Indian Standards) registration mark on the charger","Exact wattage and PDO voltage profiles (e.g., 5V/3A, 9V/2.22A)","Airline Wh rating for power banks (20000mAh at 3.7V = 74Wh, under 100Wh limit)"],
-    sources: [{"label":"USB-IF USB Power Delivery Overview","url":"https://www.usb.org/usb-charger-pd"},{"label":"Bureau of Indian Standards (BIS)","url":"https://www.bis.gov.in/"}],
+    factsToCheck: ["BIS (Bureau of Indian Standards) registration mark on the charger","Exact wattage and PDO voltage profiles (e.g., 5V/3A, 9V/2.22A)","Airline Wh rating for power banks (verify airline carry-on Wh limits on the product label)"],
+    sources: [{"label":"USB-IF USB Power Delivery Overview","url":"https://www.usb.org/usb-charger-pd"}],
     takeaways: [
       "Match your wall adapter wattage to your primary device.",
       "Keep a spare cable matched to your adapter's port type.",
@@ -250,7 +250,7 @@ export const GUIDES: GuideArticle[] = [
       "Confirm whether a USB charging cable is included in the package.",
     ],
     factsToCheck: ["Whether the whisk shaft is detachable for rinsing","Battery type (USB-C/micro-USB rechargeable vs disposable AA cells)","Whether a countertop stand is included in the box"],
-    sources: [{"label":"AGARO Official Kitchen Appliances","url":"https://www.agarolifestyle.com/"},{"label":"Amazon.in — Milk Frothers","url":"https://www.amazon.in/s?k=milk+frother"}],
+    sources: [],
     takeaways: [
       "USB-rechargeable motors deliver steadier torque than disposable-cell frothers.",
       "Detachable 304 stainless steel whisks are easiest to keep hygienic.",
@@ -261,7 +261,7 @@ export const GUIDES: GuideArticle[] = [
     slug: "travel-electric-kettle-buying-guide",
     title: "Portable Travel Kettles vs. Standard 1.5L Electric Kettles",
     eyebrow: "Kitchen & Travel",
-    category: "viral-products",
+    category: "spotlight-finds",
     author: "Jayshil Thakkar",
     publishedDate: "2026-12-04",
     updatedDate: "2026-12-05",
@@ -305,8 +305,8 @@ export const GUIDES: GuideArticle[] = [
       "Ensure the inner lining is food-grade stainless steel.",
       "Avoid boiling thick milk directly inside standard electric water kettles.",
     ],
-    factsToCheck: ["Rated wattage (300W–500W for travel vs 1500W for 1.5L home kettles) and Indian 230V/50Hz support","Plug rating (6A standard socket vs 16A power socket)","Inner chamber material (304 stainless steel) and auto shut-off"],
-    sources: [{"label":"InstaCuppa Official Store","url":"https://www.instacuppastore.com/"},{"label":"Prestige Smart Kitchen Appliances","url":"https://shop.ttkprestige.com/"}],
+    factsToCheck: ["Rated wattage and Indian voltage/socket compatibility","Plug rating (6A standard socket vs 16A power socket)","Inner chamber material (304 stainless steel) and auto shut-off"],
+    sources: [],
     takeaways: [
       "Choose 500ml for cabin bags, solo desks, and hotel stays.",
       "Choose 1.5L for family kitchens and faster multi-cup boiling.",
@@ -362,7 +362,7 @@ export const GUIDES: GuideArticle[] = [
       "Check whether a 2.4GHz USB dongle is included or if it is Bluetooth-only.",
     ],
     factsToCheck: ["Supported operating systems (Windows, macOS, iPadOS, Android, ChromeOS)","Battery type (replaceable AAA vs rechargeable) and whether a USB receiver is included","Key layout (Windows/Mac dual legends and presence of backlighting)"],
-    sources: [{"label":"Logitech Pebble Keys 2 K380s Specifications","url":"https://www.logitech.com/en-in"},{"label":"Amazon.in — Bluetooth Keyboards","url":"https://www.amazon.in/s?k=bluetooth+keyboard"}],
+    sources: [],
     takeaways: [
       "3-channel Bluetooth switching keeps compact desks clutter-free.",
       "Check OS compatibility across Windows, macOS, and Android/iPadOS.",
@@ -373,7 +373,7 @@ export const GUIDES: GuideArticle[] = [
     slug: "indoor-smart-security-camera-checklist",
     title: "Indoor 360° Smart Cameras: What to Check Before Buying",
     eyebrow: "Smart Home",
-    category: "trending-gadgets",
+    category: "smart-home-gadgets",
     author: "Jayshil Thakkar",
     publishedDate: "2026-12-04",
     updatedDate: "2026-12-05",
@@ -418,7 +418,7 @@ export const GUIDES: GuideArticle[] = [
       "Check if a wall/ceiling mounting bracket and long power cable are included.",
     ],
     factsToCheck: ["2.4GHz Wi-Fi requirement (most smart cameras do not connect to 5GHz-only SSIDs)","Maximum microSD card capacity and class rating supported","Power cable length and whether a wall mounting kit is included"],
-    sources: [{"label":"TP-Link Tapo C200 Specifications","url":"https://www.tp-link.com/in/home-networking/cloud-camera/tapo-c200/"},{"label":"Amazon.in — Indoor Security Cameras","url":"https://www.amazon.in/s?k=tapo+c200"}],
+    sources: [{"label":"TP-Link Tapo C200 Official Product Page","url":"https://www.tp-link.com/in/home-networking/cloud-camera/tapo-c200/"}],
     takeaways: [
       "Confirm microSD card support if you prefer local recording.",
       "Check 2.4GHz Wi-Fi availability in the room you plan to monitor.",
@@ -474,7 +474,7 @@ export const GUIDES: GuideArticle[] = [
       "Confirm your preferred ebook formats (Kindle Store, EPUB, PDF) are supported.",
     ],
     factsToCheck: ["Display resolution (ppi) and presence of warm-light adjustment","Supported ebook formats and Kindle India store compatibility","Charging port type (USB-C vs older micro-USB on older generations)"],
-    sources: [{"label":"Amazon.in — Kindle E-Readers","url":"https://www.amazon.in/dp/B09SWW583J"},{"label":"Amazon.in — Tablets Category","url":"https://www.amazon.in/s?k=tablets"}],
+    sources: [],
     takeaways: [
       "300 ppi E-Ink screens render crisp text without harsh screen glare.",
       "Dedicated e-readers minimize distractions and charge infrequently.",
@@ -530,7 +530,7 @@ export const GUIDES: GuideArticle[] = [
       "Hand-wash vacuum flasks rather than putting them in a dishwasher.",
     ],
     factsToCheck: ["Inner steel grade (304 / 18-8 food-grade stainless steel)","Actual capacity (700ml vs 1000ml) and bottle diameter for bag/cup-holder fit","Care instructions (hand-wash vs dishwasher compatibility)"],
-    sources: [{"label":"Borosil Hydra Flasks","url":"https://www.myborosil.com/"},{"label":"Milton Thermosteel","url":"https://www.milton.in/"}],
+    sources: [],
     takeaways: [
       "Look for 304 (18/8) food-grade stainless steel with double-wall insulation.",
       "Match 700ml or 1000ml capacity to your bag and daily routine.",
@@ -586,7 +586,7 @@ export const GUIDES: GuideArticle[] = [
       "Keep dedicated 1.2m cables for desk vs. travel pouches.",
     ],
     factsToCheck: ["Presence of an erase-lock switch and coin-cell battery model on LCD pads","Whether screen cleaner fluid is alcohol-free for coated laptop displays","Cable connector type (USB-A to USB-C vs USB-C to USB-C) and rated amperage"],
-    sources: [{"label":"Portronics Official Accessories","url":"https://www.portronics.com/"},{"label":"Amazon.in — Desk Accessories","url":"https://www.amazon.in/s?k=desk+accessories"}],
+    sources: [],
     takeaways: [
       "Reusable LCD writing pads replace stacks of disposable sticky notes.",
       "Washable microfiber screen cleaners keep laptop panels spotless.",

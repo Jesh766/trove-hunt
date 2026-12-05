@@ -28,12 +28,15 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
   const products = await getAllProducts();
 
   const initialFilter =
-    params.filter === "trending" ||
-    params.filter === "featured" ||
-    params.filter === "viral" ||
-    params.filter === "budget"
-      ? params.filter
-      : "all";
+    params.filter === "selected" || params.filter === "trending"
+      ? "selected"
+      : params.filter === "featured"
+        ? "featured"
+        : params.filter === "spotlight" || params.filter === "viral"
+          ? "spotlight"
+          : params.filter === "budget"
+            ? "budget"
+            : "all";
 
   const initialSort =
     params.sort === "price-asc" || params.sort === "price-desc"

@@ -397,7 +397,7 @@ export async function retrieveCatalogueMatches(
     }
     if (/\b(tech|gadget|gadgets)\b/i.test(query)) {
       if (
-        product.category === "trending-gadgets" ||
+        product.category === "smart-home-gadgets" ||
         product.category === "tech-accessories" ||
         product.category === "desk-setup"
       ) {
@@ -461,7 +461,7 @@ export async function retrieveCatalogueMatches(
         query
       )
     ) {
-      if (product.isFeatured || product.category === "viral-products") {
+      if (product.isFeatured || product.category === "spotlight-finds") {
         score += 3;
       }
     }

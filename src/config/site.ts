@@ -44,7 +44,7 @@ export const siteConfig = {
       { label: "All Discoveries", href: "/discover" },
       { label: "Trove AI Assistant", href: "/assistant" },
       { label: "Buying Guides", href: "/guides" },
-      { label: "Smart Home & Gadgets", href: "/category/trending-gadgets" },
+      { label: "Smart Home & Gadgets", href: "/category/smart-home-gadgets" },
       { label: "Desk Setup", href: "/category/desk-setup" },
       { label: "Home & Kitchen", href: "/category/home-kitchen" },
     ],

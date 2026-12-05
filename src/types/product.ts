@@ -1,12 +1,12 @@
 export type CategorySlug =
-  | "trending-gadgets"
+  | "smart-home-gadgets"
   | "tech-accessories"
   | "home-kitchen"
   | "lifestyle-finds"
   | "desk-setup"
   | "personal-care"
   | "budget-finds"
-  | "viral-products";
+  | "spotlight-finds";
 
 export type VerificationStatus = "verified" | "partial" | "unverified";
 
@@ -62,6 +62,6 @@ export interface ProductFilterOptions {
   category?: CategorySlug | "all";
   subcategory?: string;
   useCase?: string;
-  filter?: "all" | "trending" | "featured" | "viral" | "budget";
+  filter?: "all" | "selected" | "featured" | "spotlight" | "budget" | "trending" | "viral";
   sort?: "newest" | "price-asc" | "price-desc";
 }

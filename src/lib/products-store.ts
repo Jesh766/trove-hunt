@@ -55,11 +55,11 @@ export async function filterProducts(options: ProductFilterOptions): Promise<Pro
     results = results.filter((p) => p.category === options.category);
   }
 
-  if (options.filter === "trending") {
+  if (options.filter === "trending" || options.filter === "selected") {
     results = results.filter((p) => p.isTrending);
   } else if (options.filter === "featured") {
     results = results.filter((p) => p.isFeatured);
-  } else if (options.filter === "viral") {
+  } else if (options.filter === "viral" || options.filter === "spotlight") {
     results = results.filter((p) => p.isViral);
   } else if (options.filter === "budget") {
     results = results.filter((p) => p.isBudgetFind || p.category === "budget-finds");

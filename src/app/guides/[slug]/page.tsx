@@ -206,25 +206,27 @@ export default async function GuideDetailPage({ params }: GuideDetailProps) {
                 ))}
               </ul>
             </div>
-            <div className="pt-3 border-t border-hairline space-y-2">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
-                Reference Sources
-              </h3>
-              <ul className="flex flex-wrap gap-3 text-xs">
-                {guide.sources.map((src) => (
-                  <li key={src.url}>
-                    <a
-                      href={src.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-accent hover:underline underline-offset-4 font-medium"
-                    >
-                      {src.label} ↗
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {guide.sources.length > 0 && (
+              <div className="pt-3 border-t border-hairline space-y-2">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                  Reference Sources
+                </h3>
+                <ul className="flex flex-wrap gap-3 text-xs">
+                  {guide.sources.map((src) => (
+                    <li key={src.url}>
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-accent hover:underline underline-offset-4 font-medium"
+                      >
+                        {src.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </article>
 

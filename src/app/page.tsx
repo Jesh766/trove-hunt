@@ -255,7 +255,7 @@ export default async function HomePage() {
               eyebrow="Spotlight Collection"
               title="Worth Exploring"
               description="Compact travel, study, and home items designed to solve everyday friction."
-              href="/category/viral-products"
+              href="/category/spotlight-finds"
               linkLabel="Explore spotlight"
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

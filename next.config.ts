@@ -31,6 +31,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/category/trending-gadgets",
+        destination: "/category/smart-home-gadgets",
+        permanent: true,
+      },
+      {
+        source: "/category/viral-products",
+        destination: "/category/spotlight-finds",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -15,7 +15,7 @@ export const CATEGORIES: CategoryInfo[] = [
     useCases: ["work-from-home", "study", "desk-setup", "productivity"],
   },
   {
-    slug: "trending-gadgets",
+    slug: "smart-home-gadgets",
     name: "Smart Home & Gadgets",
     eyebrow: "Connected Living",
     description:
@@ -96,7 +96,7 @@ export const CATEGORIES: CategoryInfo[] = [
     useCases: ["budget", "desk-maintenance", "kitchen", "college"],
   },
   {
-    slug: "viral-products",
+    slug: "spotlight-finds",
     name: "Spotlight Collection",
     eyebrow: "Selected Finds",
     description:

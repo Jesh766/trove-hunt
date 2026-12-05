@@ -10,7 +10,7 @@ interface CatalogueBrowserProps {
   initialProducts: Product[];
   initialQuery?: string;
   initialCategory?: CategorySlug | "all";
-  initialFilter?: "all" | "trending" | "featured" | "viral" | "budget";
+  initialFilter?: "all" | "selected" | "featured" | "spotlight" | "budget";
   initialSort?: "newest" | "price-asc" | "price-desc";
   lockCategory?: boolean;
 }
@@ -28,7 +28,7 @@ export function CatalogueBrowser({
   const [subcategory, setSubcategory] = useState<string>("all");
   const [useCase, setUseCase] = useState<string>("all");
   const [filter, setFilter] = useState<
-    "all" | "trending" | "featured" | "viral" | "budget"
+    "all" | "selected" | "featured" | "spotlight" | "budget"
   >(initialFilter);
   const [sort, setSort] = useState<"newest" | "price-asc" | "price-desc">(
     initialSort
@@ -66,11 +66,11 @@ export function CatalogueBrowser({
       );
     }
 
-    if (filter === "trending") {
+    if (filter === "selected") {
       list = list.filter((p) => p.isTrending);
     } else if (filter === "featured") {
       list = list.filter((p) => p.isFeatured);
-    } else if (filter === "viral") {
+    } else if (filter === "spotlight") {
       list = list.filter((p) => p.isViral);
     } else if (filter === "budget") {
       list = list.filter((p) => p.isBudgetFind || p.category === "budget-finds");
@@ -227,8 +227,8 @@ export function CatalogueBrowser({
               [
                 { id: "all", label: "All Finds" },
                 { id: "featured", label: "Featured" },
-                { id: "trending", label: "Selected" },
-                { id: "viral", label: "Spotlight" },
+                { id: "selected", label: "Selected" },
+                { id: "spotlight", label: "Spotlight" },
                 { id: "budget", label: "Value Picks" },
               ] as const
             ).map((pill) => {

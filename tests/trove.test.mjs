@@ -179,10 +179,20 @@ test("Public routes return HTTP 200", async () => {
     "/terms",
     "/contact",
     "/category/desk-setup",
+    "/category/smart-home-gadgets",
+    "/category/spotlight-finds",
     "/product/benq-screenbar-led-monitor-light",
   ];
   for (const r of routes) {
     const res = await fetch(`${BASE_URL}${r}`);
     assert.equal(res.status, 200, `Expected 200 for ${r}, got ${res.status}`);
   }
+
+  const redir1 = await fetch(`${BASE_URL}/category/trending-gadgets`, { redirect: "manual" });
+  assert.ok(redir1.status === 301 || redir1.status === 308);
+  assert.ok(redir1.headers.get("location")?.includes("/category/smart-home-gadgets"));
+
+  const redir2 = await fetch(`${BASE_URL}/category/viral-products`, { redirect: "manual" });
+  assert.ok(redir2.status === 301 || redir2.status === 308);
+  assert.ok(redir2.headers.get("location")?.includes("/category/spotlight-finds"));
 });

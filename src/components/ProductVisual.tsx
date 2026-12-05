@@ -40,7 +40,7 @@ const CATEGORY_THEMES: Record<
     ringColor: "stroke-[#C9C1B2]",
     Icon: Monitor,
   },
-  "trending-gadgets": {
+  "smart-home-gadgets": {
     gradient: "from-[#F4F0EA] via-[#EFE6DC] to-[#E6D7C8]",
     accentColor: "text-[#B85028]",
     ringColor: "stroke-[#D8B8A6]",
@@ -76,7 +76,7 @@ const CATEGORY_THEMES: Record<
     ringColor: "stroke-[#C7C2AC]",
     Icon: Tag,
   },
-  "viral-products": {
+  "spotlight-finds": {
     gradient: "from-[#F6EFEA] via-[#F0E2D8] to-[#E7D1C2]",
     accentColor: "text-[#B85028]",
     ringColor: "stroke-[#DBB6A0]",
@@ -97,7 +97,7 @@ export function ProductVisual({
   const [hasError, setHasError] = useState(false);
 
   const showRealImage = Boolean(src && src.trim().length > 0 && !hasError);
-  const theme = CATEGORY_THEMES[category] ?? CATEGORY_THEMES["trending-gadgets"];
+  const theme = CATEGORY_THEMES[category] ?? CATEGORY_THEMES["smart-home-gadgets"];
   const categoryInfo = CATEGORY_MAP[category];
   const Icon = theme.Icon;
 

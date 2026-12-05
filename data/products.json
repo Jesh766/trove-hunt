@@ -249,7 +249,7 @@
     "name": "Amazon Echo Dot (5th Gen, Black) Smart Speaker",
     "slug": "amazon-echo-dot-5th-gen-smart-speaker",
     "asin": "B09B917Z8D",
-    "category": "trending-gadgets",
+    "category": "smart-home-gadgets",
     "subcategory": "Smart Speakers",
     "useCases": [
       "smart-home",
@@ -311,7 +311,7 @@
     "name": "Amazon Fire TV Stick HD",
     "slug": "amazon-fire-tv-stick-hd",
     "asin": "B0CQN2BHW8",
-    "category": "trending-gadgets",
+    "category": "smart-home-gadgets",
     "subcategory": "Streaming Devices",
     "useCases": [
       "entertainment",
@@ -370,7 +370,7 @@
     "name": "TP-Link Tapo C200 360° Smart Wi-Fi Security Camera",
     "slug": "tp-link-tapo-c200-smart-camera",
     "asin": "B07YG7RNF2",
-    "category": "trending-gadgets",
+    "category": "smart-home-gadgets",
     "subcategory": "Security Cameras",
     "useCases": [
       "smart-home",
@@ -427,7 +427,7 @@
     "name": "Dyazo 360° Rotating Foldable Aluminum Laptop Stand",
     "slug": "dyazo-360-rotating-laptop-stand",
     "asin": "B0BVR8ZRSP",
-    "category": "trending-gadgets",
+    "category": "smart-home-gadgets",
     "subcategory": "Laptop Stands",
     "useCases": [
       "work-from-home",
@@ -1083,7 +1083,7 @@
     "name": "InstaCuppa Portable Electric Kettle (500ml)",
     "slug": "instacuppa-portable-electric-kettle-500ml",
     "asin": "B0BR4744WH",
-    "category": "viral-products",
+    "category": "spotlight-finds",
     "subcategory": "Travel Gadgets",
     "useCases": [
       "travel",
@@ -1144,7 +1144,7 @@
     "name": "Portronics Ruffpad 8.5E LCD Writing Pad",
     "slug": "portronics-ruffpad-8-5e-lcd-writing-pad",
     "asin": "B09GF6JBZN",
-    "category": "viral-products",
+    "category": "spotlight-finds",
     "subcategory": "Study & Desk",
     "useCases": [
       "study",
@@ -1205,7 +1205,7 @@
     "name": "Wipro Garnet 6W LED Table Lamp",
     "slug": "wipro-garnet-6w-led-table-lamp",
     "asin": "B07TQTSQZ9",
-    "category": "viral-products",
+    "category": "spotlight-finds",
     "subcategory": "Desk Lighting",
     "useCases": [
       "study",
@@ -1265,7 +1265,7 @@
     "name": "Portronics SoundDrum 1 12W TWS Bluetooth Speaker",
     "slug": "portronics-sounddrum-1-bluetooth-speaker",
     "asin": "B097D69GJ1",
-    "category": "viral-products",
+    "category": "spotlight-finds",
     "subcategory": "Compact Audio",
     "useCases": [
       "bedroom-setup",
