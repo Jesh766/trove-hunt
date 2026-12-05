@@ -37,6 +37,7 @@ export interface Product {
   amazonProductUrl: string;
   affiliateUrl: string | null;
   imageUrl: string | null;
+  imageSource?: string | null;
   price: number | null;
   originalPrice: number | null;
   currency: "INR";

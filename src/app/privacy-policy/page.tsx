@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `Privacy Policy for ${siteConfig.name}, including Trove AI shopping assistant data practices.`,
+  description: `Privacy Policy for ${siteConfig.name}, covering Trove AI (including Google Gemini if enabled), hosting logs, rate limiting, and cookies.`,
 };
 
 export default function PrivacyPolicyPage() {
@@ -32,8 +32,8 @@ export default function PrivacyPolicyPage() {
               {siteConfig.name} ({siteConfig.url}) is an informational product
               discovery and buying-guide website. We respect your privacy and
               keep data collection minimal. You can browse all product pages,
-              categories, buying guides, and use Trove AI without creating an
-              account.
+              categories, buying guides, the Decision Guide, and Trove AI
+              without creating an account.
             </p>
           </section>
 
@@ -52,33 +52,42 @@ export default function PrivacyPolicyPage() {
 
           <section className="space-y-2">
             <h2 className="text-lg font-semibold text-ink">
-              3. Trove AI Shopping Assistant
+              3. Trove AI Shopping Assistant &amp; Google Gemini
             </h2>
             <p>
-              When you use Trove AI on {siteConfig.name}, your shopping query is
-              processed on our server to match relevant items from our product
+              When you use Trove AI on {siteConfig.name}, your shopping prompt
+              is sent to our server to match relevant items from our product
               catalogue. Conversation history is kept only in your current
               browser session and is cleared when you refresh or start a new
-              conversation. Please avoid entering sensitive personal data (such
-              as phone numbers, addresses, or payment details) into the
-              assistant. If an external AI model provider is enabled on the
-              server, only your shopping prompt and matched catalogue facts are
-              sent to generate the reply.
+              conversation. Please do not enter sensitive personal data (such as
+              phone numbers, addresses, or payment details) into the assistant.
+              When the optional Google Gemini integration is enabled on the
+              server, your shopping prompt, recent session turns, and matched
+              catalogue facts are transmitted to Google&apos;s Gemini API to
+              generate the reply, subject to Google&apos;s API terms and privacy
+              policies. When Google Gemini is disabled or unavailable, queries
+              are processed locally against our catalogue without sending data
+              to an external AI provider.
             </p>
           </section>
 
           <section className="space-y-2">
             <h2 className="text-lg font-semibold text-ink">
-              4. Server Logs &amp; Essential Cookies
+              4. Hosting Logs, Rate Limiting &amp; Cookies
             </h2>
             <p>
-              Like most websites hosted on cloud infrastructure, standard
-              technical request metadata (such as IP address, browser user
-              agent, and requested URLs) may be processed temporarily by our
-              hosting provider for security, rate limiting, and diagnostics.
-              Public visitors do not receive advertising or tracking cookies
-              from {siteConfig.name}; session cookies are used strictly for
-              authenticated site administration.
+              {siteConfig.name} is hosted on Vercel. Standard technical request
+              metadata (such as IP address, browser user agent, timestamps, and
+              requested URLs) may be processed temporarily by our hosting
+              provider for security, diagnostics, and reliability. To protect
+              our AI and login endpoints from abuse, client IP addresses are
+              also used for short-term rate limiting—either in temporary server
+              memory or, when enabled, via Upstash Redis.
+            </p>
+            <p>
+              Public visitors do not receive advertising or cross-site tracking
+              cookies from {siteConfig.name}. An HTTP-only session cookie is
+              used strictly for authenticated site administration.
             </p>
           </section>
 

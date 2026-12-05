@@ -44,9 +44,11 @@ export default function AboutPage() {
             </h2>
             <p>
               Products on {siteConfig.name} are grouped into eight focused
-              categories—including Desk Setup, Trending Gadgets, Tech
-              Accessories, Home &amp; Kitchen, Lifestyle Finds, Personal Care,
-              Budget Finds, and Viral Products. Alongside product listings, our{" "}
+              categories—including Desk Setup &amp; Productivity, Smart Home &amp;
+              Gadgets, Tech &amp; Charging Accessories, Home &amp; Kitchen,
+              Lifestyle &amp; Everyday Essentials, Personal Care &amp; Grooming,
+              Everyday Value Finds, and Spotlight Collection. Alongside product
+              listings, our{" "}
               <Link
                 href="/guides"
                 className="text-ink underline underline-offset-4 hover:text-accent"

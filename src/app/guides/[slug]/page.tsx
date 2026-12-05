@@ -101,7 +101,7 @@ export default async function GuideDetailPage({ params }: GuideDetailProps) {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" />
-                Published {formatDate(guide.publishedDate)}
+                Published {formatDate(guide.publishedDate)} · Updated {formatDate(guide.updatedDate)}
               </span>
             </div>
           </header>
@@ -192,6 +192,39 @@ export default async function GuideDetailPage({ params }: GuideDetailProps) {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Facts to Check & Sources */}
+          <div className="rounded-2xl border border-hairline bg-subtle/40 p-6 space-y-4">
+            <div className="space-y-2">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                Specs to Verify on the Product Listing
+              </h2>
+              <ul className="space-y-1.5 text-xs sm:text-sm text-ink-secondary list-disc list-inside">
+                {guide.factsToCheck.map((fact) => (
+                  <li key={fact}>{fact}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="pt-3 border-t border-hairline space-y-2">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                Reference Sources
+              </h3>
+              <ul className="flex flex-wrap gap-3 text-xs">
+                {guide.sources.map((src) => (
+                  <li key={src.url}>
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent hover:underline underline-offset-4 font-medium"
+                    >
+                      {src.label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </article>
 

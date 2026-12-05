@@ -47,7 +47,7 @@ export function ProductCard({ product }: ProductCardProps) {
           className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
 
-        {/* Top-left Editorial Label */}
+        {/* Top-left Label */}
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           {product.isFeatured && (
             <span className="inline-flex items-center gap-1 rounded-full bg-surface/95 backdrop-blur-sm border border-hairline px-2.5 py-1 text-[11px] font-medium text-ink">
@@ -55,22 +55,7 @@ export function ProductCard({ product }: ProductCardProps) {
               Featured
             </span>
           )}
-          {!product.isFeatured && product.isTrending && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-dark/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-medium text-canvas">
-              Editor&apos;s Pick
-            </span>
-          )}
         </div>
-
-        {/* Top-right Verification Label */}
-        {product.verificationStatus === "unverified" && (
-          <span
-            title="Product details awaiting manual check"
-            className="absolute top-3 right-3 rounded-full bg-surface/90 backdrop-blur-sm border border-hairline px-2.5 py-0.5 text-[10px] font-medium text-ink-muted"
-          >
-            Unverified
-          </span>
-        )}
       </Link>
 
       {/* Content */}

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Discover Curated Products",
   description:
-    "Search, filter, and explore trending Amazon.in gadgets, desk setup gear, home upgrades, and viral finds.",
+    "Search, filter, and explore Amazon.in gadgets, desk setup gear, home upgrades, and everyday essentials.",
 };
 
 interface DiscoverPageProps {
@@ -56,8 +56,8 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
             Discover Every Find
           </h1>
           <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
-            Browse our complete curated index. Filter by category, spotlight
-            trending picks, or search for something specific.
+            Browse our complete curated index. Filter by category, subcategory,
+            use case, or search for something specific.
           </p>
         </div>
 

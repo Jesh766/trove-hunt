@@ -232,14 +232,14 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Editor's Discoveries */}
+        {/* Curated Highlights */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           <SectionHeader
-            eyebrow="Editor's Discoveries"
+            eyebrow="Selected Products"
             title="Curated Highlights"
             description="Practical everyday upgrades and workspace essentials selected for daily utility."
-            href="/discover?filter=trending"
-            linkLabel="View all editor's picks"
+            href="/discover?filter=featured"
+            linkLabel="View all featured finds"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {editorsDiscoveries.map((product) => (
@@ -252,7 +252,7 @@ export default async function HomePage() {
         <section className="border-y border-hairline bg-subtle/60">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
             <SectionHeader
-              eyebrow="Editor's Spotlight"
+              eyebrow="Spotlight Collection"
               title="Worth Exploring"
               description="Compact travel, study, and home items designed to solve everyday friction."
               href="/category/viral-products"
@@ -360,7 +360,7 @@ export default async function HomePage() {
         <section className="bg-canvas">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
             <SectionHeader
-              eyebrow="Editor's Selection"
+              eyebrow="Everyday Utility"
               title="Useful Everyday Picks"
               description="Curated discoveries across desk setups, kitchen rituals, and daily carry."
               href="/discover?filter=featured"

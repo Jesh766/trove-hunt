@@ -32,6 +32,7 @@ const ALLOWED_PATCH_KEYS: (keyof ProductInput)[] = [
   "amazonProductUrl",
   "affiliateUrl",
   "imageUrl",
+  "imageSource",
   "price",
   "originalPrice",
   "currency",

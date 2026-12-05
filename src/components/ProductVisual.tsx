@@ -194,7 +194,7 @@ export function ProductVisual({
 
         {variant !== "hero" && (
           <span className="mt-1 text-[11px] text-ink-muted">
-            Visual preview pending
+            Category illustration
           </span>
         )}
       </div>

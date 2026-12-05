@@ -53,6 +53,7 @@ interface FormState {
   amazonProductUrl: string;
   affiliateUrl: string;
   imageUrl: string;
+  imageSource: string;
   price: string;
   originalPrice: string;
   availability: string;
@@ -82,6 +83,7 @@ const EMPTY_FORM: FormState = {
   amazonProductUrl: "https://www.amazon.in/dp/",
   affiliateUrl: "",
   imageUrl: "",
+  imageSource: "",
   price: "",
   originalPrice: "",
   availability: "",
@@ -124,6 +126,7 @@ function productToForm(p: Product): FormState {
     amazonProductUrl: p.amazonProductUrl,
     affiliateUrl: p.affiliateUrl || "",
     imageUrl: p.imageUrl || "",
+    imageSource: p.imageSource || "",
     price: p.price !== null ? String(p.price) : "",
     originalPrice: p.originalPrice !== null ? String(p.originalPrice) : "",
     availability: p.availability || "",
@@ -245,6 +248,7 @@ export function AdminDashboardClient({
       amazonProductUrl: form.amazonProductUrl.trim(),
       affiliateUrl: form.affiliateUrl.trim() || null,
       imageUrl: form.imageUrl.trim() || null,
+      imageSource: form.imageSource.trim() || null,
       price:
         parsedPrice !== null && Number.isFinite(parsedPrice)
           ? parsedPrice
@@ -860,6 +864,17 @@ export function AdminDashboardClient({
                     />
                   </div>
                   <div>
+                    <label className="block text-xs font-semibold text-ink-muted mb-1">
+                      Image Source / Permission Note
+                    </label>
+                    <input
+                      value={form.imageSource}
+                      onChange={(e) =>
+                        setForm({ ...form, imageSource: e.target.value })
+                      }
+                      placeholder="e.g. Own photo / SiteStripe / Brand press kit"
+                      className="w-full rounded-xl border border-hairline-strong bg-canvas px-3.5 py-2.5 text-sm mb-2"
+                    />
                     <label className="inline-flex items-center justify-center gap-2 w-full rounded-xl border border-dashed border-hairline-strong bg-subtle px-4 py-2.5 text-xs font-medium text-ink cursor-pointer hover:border-ink">
                       <Upload className="w-3.5 h-3.5" />
                       <span>

@@ -97,8 +97,8 @@ export const CATEGORIES: CategoryInfo[] = [
   },
   {
     slug: "viral-products",
-    name: "Editor's Spotlight",
-    eyebrow: "Curated Picks",
+    name: "Spotlight Collection",
+    eyebrow: "Selected Finds",
     description:
       "Clever, practical finds—from portable travel kettles and LCD writing pads to study lamps and compact speakers.",
     subcategories: [

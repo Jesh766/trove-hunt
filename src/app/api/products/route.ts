@@ -78,6 +78,7 @@ export async function POST(request: NextRequest) {
       amazonProductUrl: body.amazonProductUrl!.trim(),
       affiliateUrl: body.affiliateUrl?.trim() || null,
       imageUrl: body.imageUrl?.trim() || null,
+      imageSource: body.imageSource?.trim() || null,
       price:
         typeof body.price === "number" && body.price > 0 ? body.price : null,
       originalPrice:

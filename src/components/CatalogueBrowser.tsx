@@ -226,8 +226,8 @@ export function CatalogueBrowser({
             {(
               [
                 { id: "all", label: "All Finds" },
-                { id: "trending", label: "Editor's Picks" },
                 { id: "featured", label: "Featured" },
+                { id: "trending", label: "Selected" },
                 { id: "viral", label: "Spotlight" },
                 { id: "budget", label: "Value Picks" },
               ] as const

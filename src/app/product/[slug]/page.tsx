@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   Check,
   ExternalLink,
-  Flame,
   Info,
   Minus,
   Sparkles,
@@ -145,12 +144,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 >
                   {category?.name ?? product.category}
                 </Link>
-                {product.isTrending && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-dark px-2.5 py-0.5 text-[11px] font-medium text-canvas">
-                    <Flame className="w-3 h-3 text-amber-300" />
-                    Trending
-                  </span>
-                )}
                 {product.isFeatured && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-subtle border border-hairline px-2.5 py-0.5 text-[11px] font-medium text-ink">
                     <Sparkles className="w-3 h-3 text-accent" />
