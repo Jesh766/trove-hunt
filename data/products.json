@@ -62,66 +62,6 @@
     "verificationStatus": "unverified"
   },
   {
-    "id": "prod-amz-02",
-    "name": "Logitech MX Master 3S Wireless Performance Mouse (Graphite)",
-    "slug": "logitech-mx-master-3s-wireless-mouse",
-    "asin": "B0B7DSVKB8",
-    "category": "desk-setup",
-    "subcategory": "Keyboards & Mice",
-    "useCases": [
-      "work-from-home",
-      "desk-setup",
-      "productivity"
-    ],
-    "giftFor": [
-      "colleague",
-      "brother",
-      "friend"
-    ],
-    "tags": [
-      "mouse",
-      "wireless",
-      "ergonomic",
-      "bluetooth",
-      "usb-c",
-      "productivity",
-      "laptop"
-    ],
-    "shortDescription": "Ergonomic wireless productivity mouse with quiet clicks and MagSpeed electromagnetic scrolling.",
-    "fullDescription": "Built for creators, developers, and spreadsheet-heavy workflows, the Logitech MX Master 3S pairs an ergonomic sculpted grip with quiet tactile switches, an 8000 DPI sensor that tracks even on glass, and multi-device Flow switching across up to three computers.",
-    "features": [
-      "MagSpeed electromagnetic scroll wheel",
-      "8000 DPI Darkfield sensor tracks on glass",
-      "Quiet Click tactile switches",
-      "USB-C quick charging and multi-device Bluetooth / Logi Bolt"
-    ],
-    "pros": [
-      "Dual-wheel horizontal and vertical scrolling speeds up editing",
-      "Connects seamlessly across up to 3 laptops or desktops"
-    ],
-    "cons": [
-      "Right-handed ergonomic shape only",
-      "Heavier than ultralight travel mice"
-    ],
-    "amazonProductUrl": "https://www.amazon.in/dp/B0B7DSVKB8",
-    "affiliateUrl": null,
-    "imageUrl": null,
-    "price": null,
-    "originalPrice": null,
-    "currency": "INR",
-    "availability": null,
-    "rating": null,
-    "reviewCount": null,
-    "isFeatured": true,
-    "isTrending": true,
-    "isViral": false,
-    "isPopularThisWeek": true,
-    "isBudgetFind": false,
-    "dateAdded": "2026-12-04T09:50:00.000Z",
-    "lastVerified": null,
-    "verificationStatus": "unverified"
-  },
-  {
     "id": "prod-amz-03",
     "name": "Logitech Pebble Keys 2 K380s Multi-Device Bluetooth Keyboard",
     "slug": "logitech-pebble-keys-2-k380s-bluetooth-keyboard",
@@ -539,65 +479,6 @@
     "verificationStatus": "unverified"
   },
   {
-    "id": "prod-amz-10",
-    "name": "Anker Nano 20W USB-C Fast Charger (2-Pack)",
-    "slug": "anker-nano-20w-usb-c-charger-2-pack",
-    "asin": "B0B7BBVFKG",
-    "category": "tech-accessories",
-    "subcategory": "Fast Chargers",
-    "useCases": [
-      "charging",
-      "travel",
-      "work-from-home"
-    ],
-    "giftFor": [
-      "brother",
-      "friend",
-      "traveler"
-    ],
-    "tags": [
-      "charger",
-      "20w",
-      "usb-c",
-      "pd",
-      "fast-charger",
-      "adapter",
-      "compact"
-    ],
-    "shortDescription": "2-pack of pocket-sized 20W PowerPort PD USB-C wall adapters for fast charging.",
-    "fullDescription": "Significantly smaller than standard 20W bricks, this 2-pack of Anker Nano 20W PowerPort PD chargers delivers fast USB-C Power Delivery charging for iPhones, Android devices, and earbuds—keeping one at your desk and one in your travel bag.",
-    "features": [
-      "20W USB-C Power Delivery (PowerIQ 3.0)",
-      "Ultra-compact footprint for travel pouches",
-      "ActiveShield safety temperature monitoring"
-    ],
-    "pros": [
-      "Barely takes up space on crowded power strips",
-      "Trusted thermal and voltage protection"
-    ],
-    "cons": [
-      "Single USB-C port only",
-      "Charging cable sold separately"
-    ],
-    "amazonProductUrl": "https://www.amazon.in/dp/B0B7BBVFKG",
-    "affiliateUrl": null,
-    "imageUrl": null,
-    "price": null,
-    "originalPrice": null,
-    "currency": "INR",
-    "availability": null,
-    "rating": null,
-    "reviewCount": null,
-    "isFeatured": true,
-    "isTrending": false,
-    "isViral": false,
-    "isPopularThisWeek": false,
-    "isBudgetFind": false,
-    "dateAdded": "2026-12-04T08:30:00.000Z",
-    "lastVerified": null,
-    "verificationStatus": "unverified"
-  },
-  {
     "id": "prod-amz-11",
     "name": "Ambrane Stylo N20 20000mAh Power Bank",
     "slug": "ambrane-stylo-n20-20000mah-power-bank",
@@ -774,68 +655,6 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T08:00:00.000Z",
-    "lastVerified": null,
-    "verificationStatus": "unverified"
-  },
-  {
-    "id": "prod-amz-14",
-    "name": "OnePlus Bullets Wireless Z2 Neckband Earphones",
-    "slug": "oneplus-bullets-wireless-z2",
-    "asin": "B0B9XW8273",
-    "category": "tech-accessories",
-    "subcategory": "Audio & Earphones",
-    "useCases": [
-      "commute",
-      "college",
-      "fitness",
-      "travel"
-    ],
-    "giftFor": [
-      "brother",
-      "student",
-      "friend",
-      "birthday"
-    ],
-    "tags": [
-      "earphones",
-      "wireless",
-      "bluetooth",
-      "neckband",
-      "audio",
-      "music",
-      "gym"
-    ],
-    "shortDescription": "Fast-charging Bluetooth neckband with 12.4mm bass drivers and IP55 sweat resistance.",
-    "fullDescription": "A dependable daily-commute neckband offering rapid USB-C charging, magnetic earbuds that pause playback when snapped together, and IP55 water and sweat resistance.",
-    "features": [
-      "12.4mm dynamic bass driver",
-      "USB-C fast charging support",
-      "IP55 water and sweat resistance",
-      "Magnetic control earbuds"
-    ],
-    "pros": [
-      "Very quick top-up charging before a commute",
-      "Secure around-the-neck fit for workouts and travel"
-    ],
-    "cons": [
-      "No active noise cancellation (ANC)",
-      "Neckband style is bulkier than compact TWS cases"
-    ],
-    "amazonProductUrl": "https://www.amazon.in/dp/B0B9XW8273",
-    "affiliateUrl": null,
-    "imageUrl": null,
-    "price": null,
-    "originalPrice": null,
-    "currency": "INR",
-    "availability": null,
-    "rating": null,
-    "reviewCount": null,
-    "isFeatured": false,
-    "isTrending": false,
-    "isViral": false,
-    "isPopularThisWeek": true,
-    "isBudgetFind": false,
-    "dateAdded": "2026-12-04T07:50:00.000Z",
     "lastVerified": null,
     "verificationStatus": "unverified"
   },
@@ -1322,68 +1141,6 @@
     "verificationStatus": "unverified"
   },
   {
-    "id": "prod-amz-23",
-    "name": "Amazon Kindle (11th Gen, 6-inch, 16GB)",
-    "slug": "amazon-kindle-11th-gen-16gb",
-    "asin": "B09SWW583J",
-    "category": "lifestyle-finds",
-    "subcategory": "Reading & E-Ink",
-    "useCases": [
-      "reading",
-      "travel",
-      "bedroom-setup",
-      "gift"
-    ],
-    "giftFor": [
-      "girlfriend",
-      "sister",
-      "brother",
-      "friend",
-      "birthday"
-    ],
-    "tags": [
-      "kindle",
-      "ereader",
-      "books",
-      "reading",
-      "e-ink",
-      "gift"
-    ],
-    "shortDescription": "Glare-free 300 ppi e-reader with adjustable front light, USB-C, and weeks of battery life.",
-    "fullDescription": "The lightest and most compact Kindle, featuring a crisp 300 ppi high-resolution glare-free display that reads like real paper even in bright sunlight, plus 16GB storage for thousands of books.",
-    "features": [
-      "6-inch 300 ppi glare-free display",
-      "Adjustable front light and Dark Mode",
-      "16GB internal storage with USB-C charging",
-      "Weeks of battery life on a single charge"
-    ],
-    "pros": [
-      "Distraction-free reading without phone notifications",
-      "Crisp 300 ppi text at an entry-level e-reader tier"
-    ],
-    "cons": [
-      "No warm-light colour temperature slider (reserved for Paperwhite)",
-      "Not waterproof"
-    ],
-    "amazonProductUrl": "https://www.amazon.in/dp/B09SWW583J",
-    "affiliateUrl": null,
-    "imageUrl": null,
-    "price": null,
-    "originalPrice": null,
-    "currency": "INR",
-    "availability": null,
-    "rating": null,
-    "reviewCount": null,
-    "isFeatured": true,
-    "isTrending": false,
-    "isViral": false,
-    "isPopularThisWeek": true,
-    "isBudgetFind": false,
-    "dateAdded": "2026-12-04T06:20:00.000Z",
-    "lastVerified": null,
-    "verificationStatus": "unverified"
-  },
-  {
     "id": "prod-amz-24",
     "name": "Borosil Hydra Trek Vacuum Insulated Flask (700ml)",
     "slug": "borosil-hydra-trek-vacuum-flask-700ml",
@@ -1496,66 +1253,6 @@
     "isPopularThisWeek": false,
     "isBudgetFind": false,
     "dateAdded": "2026-12-04T06:00:00.000Z",
-    "lastVerified": null,
-    "verificationStatus": "unverified"
-  },
-  {
-    "id": "prod-amz-26",
-    "name": "Philips BT3231/15 Smart Beard Trimmer",
-    "slug": "philips-bt3231-15-beard-trimmer",
-    "asin": "B0BQM21FBL",
-    "category": "personal-care",
-    "subcategory": "Grooming & Trimmers",
-    "useCases": [
-      "grooming",
-      "self-care",
-      "travel",
-      "gift"
-    ],
-    "giftFor": [
-      "brother",
-      "boyfriend",
-      "friend",
-      "birthday"
-    ],
-    "tags": [
-      "trimmer",
-      "beard",
-      "grooming",
-      "men",
-      "cordless",
-      "gift"
-    ],
-    "shortDescription": "Cordless DuraPower beard trimmer with 20 lock-in length settings and Lift & Trim comb.",
-    "fullDescription": "A reliable everyday grooming staple featuring self-sharpening titanium-coated blades, a Lift & Trim comb that guides low-lying hairs toward the blades, and 20 precision length settings.",
-    "features": [
-      "20 lock-in length settings (0.5mm to 10mm)",
-      "Self-sharpening blades with rounded skin-friendly tips",
-      "DuraPower battery indicator and USB charging"
-    ],
-    "pros": [
-      "Consistent even trim in fewer passes",
-      "Detachable head rinses clean easily"
-    ],
-    "cons": [
-      "Only the head is washable (body is not waterproof)",
-      "Zero-gap close shave still requires a razor"
-    ],
-    "amazonProductUrl": "https://www.amazon.in/dp/B0BQM21FBL",
-    "affiliateUrl": null,
-    "imageUrl": null,
-    "price": null,
-    "originalPrice": null,
-    "currency": "INR",
-    "availability": null,
-    "rating": null,
-    "reviewCount": null,
-    "isFeatured": true,
-    "isTrending": false,
-    "isViral": false,
-    "isPopularThisWeek": false,
-    "isBudgetFind": false,
-    "dateAdded": "2026-12-04T05:50:00.000Z",
     "lastVerified": null,
     "verificationStatus": "unverified"
   },

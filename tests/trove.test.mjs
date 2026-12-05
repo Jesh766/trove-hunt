@@ -5,17 +5,17 @@ import path from "node:path";
 
 const BASE_URL = process.env.TEST_BASE_URL || "http://127.0.0.1:3099";
 
-test("Catalogue data integrity: 30 unique products with unverified status & no fake prices", () => {
+test("Catalogue data integrity: 25 unique products with unverified status & no fake prices", () => {
   const raw = fs.readFileSync(path.join(process.cwd(), "data", "products.json"), "utf8");
   const products = JSON.parse(raw);
-  assert.equal(products.length, 30);
+  assert.equal(products.length, 25);
 
   const ids = new Set(products.map((p) => p.id));
   const slugs = new Set(products.map((p) => p.slug));
   const asins = new Set(products.map((p) => p.asin));
-  assert.equal(ids.size, 30);
-  assert.equal(slugs.size, 30);
-  assert.equal(asins.size, 30);
+  assert.equal(ids.size, 25);
+  assert.equal(slugs.size, 25);
+  assert.equal(asins.size, 25);
 
   for (const p of products) {
     assert.equal(p.verificationStatus, "unverified");
@@ -67,7 +67,7 @@ test("AI 4: Desk setup under ₹5,000 -> returns desk setup products", async () 
 });
 
 test("AI 5: Compare two products -> returns comparison table and Why this, not that?", async () => {
-  const { status, data } = await askAssistant("Compare Logitech MX Master 3S and Pebble Keys 2");
+  const { status, data } = await askAssistant("Compare Dyazo Laptop Stand and Logitech Pebble Keys 2");
   assert.equal(status, 200);
   assert.ok(Array.isArray(data.comparison) && data.comparison.length >= 2);
   assert.ok(data.whyThisNotThat !== null);
