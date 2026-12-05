@@ -25,6 +25,7 @@ export function CatalogueBrowser({
 }: CatalogueBrowserProps) {
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<CategorySlug | "all">(initialCategory);
+  const [subcategory, setSubcategory] = useState<string>("all");
   const [useCase, setUseCase] = useState<string>("all");
   const [filter, setFilter] = useState<
     "all" | "trending" | "featured" | "viral" | "budget"
@@ -32,6 +33,14 @@ export function CatalogueBrowser({
   const [sort, setSort] = useState<"newest" | "price-asc" | "price-desc">(
     initialSort
   );
+
+  const availableSubcategories = useMemo(() => {
+    const base =
+      category === "all"
+        ? initialProducts
+        : initialProducts.filter((p) => p.category === category);
+    return Array.from(new Set(base.map((p) => p.subcategory).filter(Boolean))).sort();
+  }, [initialProducts, category]);
 
   const hasVerifiedPrices = useMemo(
     () => initialProducts.some((p) => p.price !== null && p.price > 0),
@@ -43,6 +52,10 @@ export function CatalogueBrowser({
 
     if (category !== "all") {
       list = list.filter((p) => p.category === category);
+    }
+
+    if (subcategory !== "all") {
+      list = list.filter((p) => p.subcategory === subcategory);
     }
 
     if (useCase !== "all") {
@@ -96,11 +109,12 @@ export function CatalogueBrowser({
     }
 
     return list;
-  }, [initialProducts, category, useCase, filter, query, sort]);
+  }, [initialProducts, category, subcategory, useCase, filter, query, sort]);
 
   const resetAll = () => {
     setQuery("");
     if (!lockCategory) setCategory("all");
+    setSubcategory("all");
     setUseCase("all");
     setFilter("all");
     setSort("newest");
@@ -109,6 +123,7 @@ export function CatalogueBrowser({
   const hasActiveFilters =
     query.trim() !== "" ||
     (!lockCategory && category !== "all") ||
+    subcategory !== "all" ||
     useCase !== "all" ||
     filter !== "all" ||
     sort !== "newest";
@@ -135,9 +150,10 @@ export function CatalogueBrowser({
           {!lockCategory && (
             <select
               value={category}
-              onChange={(e) =>
-                setCategory(e.target.value as CategorySlug | "all")
-              }
+              onChange={(e) => {
+                setCategory(e.target.value as CategorySlug | "all");
+                setSubcategory("all");
+              }}
               aria-label="Filter by category"
               className="rounded-full border border-hairline-strong bg-canvas px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
             >
@@ -145,6 +161,23 @@ export function CatalogueBrowser({
               {CATEGORIES.map((cat) => (
                 <option key={cat.slug} value={cat.slug}>
                   {cat.name}
+                </option>
+              ))}
+            </select>
+          )}
+
+          {/* Subcategory Dropdown */}
+          {availableSubcategories.length > 0 && (
+            <select
+              value={subcategory}
+              onChange={(e) => setSubcategory(e.target.value)}
+              aria-label="Filter by subcategory"
+              className="rounded-full border border-hairline-strong bg-canvas px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+            >
+              <option value="all">All Subcategories</option>
+              {availableSubcategories.map((sub) => (
+                <option key={sub} value={sub}>
+                  {sub}
                 </option>
               ))}
             </select>

@@ -15,6 +15,7 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ProductCard } from "@/components/ProductCard";
 import { CATEGORY_MAP } from "@/data/categories";
+import { siteConfig } from "@/config/site";
 import { GUIDES, getGuideBySlug } from "@/data/guides";
 import { getAllProducts } from "@/lib/products-store";
 
@@ -42,6 +43,7 @@ export async function generateMetadata({
   return {
     title: guide.title,
     description: guide.summary,
+    alternates: { canonical: `${siteConfig.url}/guides/${guide.slug}` },
   };
 }
 

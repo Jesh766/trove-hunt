@@ -7,7 +7,9 @@ import {
   BookOpen,
   ExternalLink,
   RotateCcw,
+  Scale,
   Send,
+  SlidersHorizontal,
   Sparkles,
 } from "lucide-react";
 import { ProductVisual } from "@/components/ProductVisual";
@@ -26,18 +28,19 @@ interface ConversationTurn {
 }
 
 const STARTER_PROMPTS = [
-  "Upgrade my desk setup",
-  "Suggest a birthday gift for my brother under ₹2,000",
-  "Useful gadgets for work from home",
-  "Compare Logitech MX Master 3S and Pebble Keys 2",
-  "Best phone under ₹50,000",
+  "Find a phone under ₹50,000.",
+  "Help me find a gift.",
+  "Upgrade my desk setup.",
+  "Discover useful gadgets under ₹1,000.",
+  "Compare two products.",
+  "Find something for a college student.",
 ];
 
 const WELCOME_TURN: ConversationTurn = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi! I'm Trove AI, your shopping guide for Trove Hunt. Tell me what you're looking for, who it's for, or your budget in INR—and I'll match relevant products from our catalogue with honest trade-offs.",
+    "Tell me what you're looking for. I'll help you discover products that fit your needs and budget—with honest trade-offs and zero invented specs.",
 };
 
 interface TroveAssistantClientProps {
@@ -142,30 +145,39 @@ export function TroveAssistantClient({
           </div>
           <div>
             <h2 className="text-sm font-semibold text-ink">
-              Trove AI — Shopping Guide
+              Trove AI · Trove Match
             </h2>
             <p className="text-[11px] text-ink-muted">
               {activeMode === "gemini-grounded"
                 ? "AI-assisted synthesis · Grounded strictly in Trove Hunt catalogue"
-                : "Catalogue Discovery Mode · Matches directly against Trove Hunt products"}
+                : "Catalogue Discovery Mode · Deterministic matching on Trove Hunt products"}
             </p>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleReset}
-          className="inline-flex items-center gap-1.5 rounded-full border border-hairline-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink hover:border-ink transition-colors"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          New Conversation
-        </button>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/decision-guide"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-hairline-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink hover:border-ink transition-colors"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            Decision Guide
+          </Link>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex items-center gap-1.5 rounded-full border border-hairline-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink hover:border-ink transition-colors"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            New Conversation
+          </button>
+        </div>
       </div>
 
       {/* Conversation Thread */}
       <div
         aria-live="polite"
-        className="p-5 sm:p-7 space-y-6 max-h-[680px] overflow-y-auto bg-canvas/40"
+        className="p-5 sm:p-7 space-y-6 max-h-[700px] overflow-y-auto bg-canvas/40"
       >
         {turns.map((turn) => (
           <div
@@ -184,6 +196,41 @@ export function TroveAssistantClient({
             >
               {turn.content}
             </div>
+
+            {/* Why This, Not That? Card */}
+            {turn.payload?.whyThisNotThat && (
+              <div className="w-full rounded-2xl border border-hairline bg-subtle/60 p-5 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-accent">
+                  <Scale className="w-4 h-4" />
+                  <span>Why This, Not That?</span>
+                </div>
+                <p className="font-serif text-xl text-ink">
+                  {turn.payload.whyThisNotThat.pairTitle}
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div className="rounded-xl bg-surface border border-hairline p-3.5 space-y-1">
+                    <p className="font-semibold text-ink">
+                      {turn.payload.whyThisNotThat.productAName}
+                    </p>
+                    <p className="text-ink-secondary leading-relaxed">
+                      {turn.payload.whyThisNotThat.productAEdge}
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-surface border border-hairline p-3.5 space-y-1">
+                    <p className="font-semibold text-ink">
+                      {turn.payload.whyThisNotThat.productBName}
+                    </p>
+                    <p className="text-ink-secondary leading-relaxed">
+                      {turn.payload.whyThisNotThat.productBEdge}
+                    </p>
+                  </div>
+                </div>
+                <p className="text-xs text-ink-secondary leading-relaxed">
+                  <strong className="text-ink">Decision note:</strong>{" "}
+                  {turn.payload.whyThisNotThat.decisionGuidance}
+                </p>
+              </div>
+            )}
 
             {/* Comparison Table */}
             {turn.payload?.comparison && turn.payload.comparison.length > 0 && (
@@ -248,9 +295,12 @@ export function TroveAssistantClient({
                           category={prod.category}
                           variant="card"
                         />
+                        <span className="absolute top-3 left-3 rounded-full bg-dark/90 px-2.5 py-1 text-[10px] font-semibold text-canvas">
+                          {prod.matchLabel}
+                        </span>
                       </Link>
                       <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
-                        <div className="space-y-1.5">
+                        <div className="space-y-2">
                           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
                             {cat?.name ?? prod.category} · {prod.subcategory}
                           </span>
@@ -262,15 +312,16 @@ export function TroveAssistantClient({
                           <p className="text-xs text-sage font-medium">
                             {prod.matchReason}
                           </p>
-                          {prod.features.length > 0 && (
-                            <ul className="pt-1 space-y-1 text-xs text-ink-secondary list-disc list-inside">
-                              {prod.features.slice(0, 2).map((f) => (
-                                <li key={f} className="line-clamp-1">
-                                  {f}
-                                </li>
-                              ))}
-                            </ul>
-                          )}
+                          <div className="space-y-1 text-[11px] text-ink-secondary pt-1">
+                            <p>
+                              <strong className="text-ink">Consider if:</strong>{" "}
+                              {prod.whoShouldConsider}
+                            </p>
+                            <p>
+                              <strong className="text-ink">Avoid if:</strong>{" "}
+                              {prod.whoShouldAvoid}
+                            </p>
+                          </div>
                         </div>
 
                         <div className="pt-3 border-t border-hairline flex items-center justify-between gap-2 text-xs">
@@ -304,6 +355,27 @@ export function TroveAssistantClient({
                 })}
               </div>
             )}
+
+            {/* Refine My Match */}
+            {turn.payload?.refineOptions &&
+              turn.payload.refineOptions.length > 0 && (
+                <div className="w-full flex flex-wrap items-center gap-2 pt-1">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted mr-1">
+                    Refine my match:
+                  </span>
+                  {turn.payload.refineOptions.map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => void submitMessage(opt)}
+                      disabled={loading}
+                      className="rounded-full bg-surface border border-hairline-strong px-3 py-1 text-xs font-medium text-ink hover:border-ink transition-colors disabled:opacity-50"
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              )}
 
             {/* Related Guides */}
             {turn.payload?.guides && turn.payload.guides.length > 0 && (
@@ -344,7 +416,7 @@ export function TroveAssistantClient({
         {loading && (
           <div className="flex items-start">
             <div className="rounded-2xl bg-surface border border-hairline px-4 py-3 text-xs text-ink-muted animate-pulse">
-              Searching Trove Hunt catalogue...
+              Matching against Trove Hunt catalogue...
             </div>
           </div>
         )}

@@ -7,6 +7,7 @@ import { CatalogueBrowser } from "@/components/CatalogueBrowser";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { CATEGORIES, getCategoryBySlug } from "@/data/categories";
+import { siteConfig } from "@/config/site";
 import { getAllProducts } from "@/lib/products-store";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,7 @@ export async function generateMetadata({
   return {
     title: `${category.name} — Curated Amazon Finds`,
     description: category.description,
+    alternates: { canonical: `${siteConfig.url}/category/${category.slug}` },
   };
 }
 
