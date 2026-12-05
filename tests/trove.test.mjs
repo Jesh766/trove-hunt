@@ -139,6 +139,31 @@ test("Auth & Security: Unauthorized admin API requests return 401", async () => 
     body: JSON.stringify({ password: "wrong-password" }),
   });
   assert.equal(loginRes.status, 401);
+
+  const uploadRes = await fetch(`${BASE_URL}/api/upload`, {
+    method: "POST",
+  });
+  assert.equal(uploadRes.status, 401);
+
+  const csrfRes = await fetch(`${BASE_URL}/api/products`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Origin: "https://evil.example",
+    },
+    body: JSON.stringify({ name: "CSRF" }),
+  });
+  assert.equal(csrfRes.status, 403);
+});
+
+test("Security headers are present on responses", async () => {
+  const res = await fetch(`${BASE_URL}/`);
+  assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(res.headers.get("x-frame-options"), "DENY");
+  assert.equal(
+    res.headers.get("referrer-policy"),
+    "strict-origin-when-cross-origin"
+  );
 });
 
 test("Public routes return HTTP 200", async () => {

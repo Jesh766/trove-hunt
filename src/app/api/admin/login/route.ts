@@ -4,31 +4,21 @@ import {
   isAdminConfigured,
   verifyAdminPassword,
 } from "@/lib/admin-auth";
-
-const LOGIN_WINDOW_MS = 15 * 60_000;
-const LOGIN_MAX_ATTEMPTS = 10;
-const loginAttempts = new Map<string, number[]>();
-
-function isLoginRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (loginAttempts.get(ip) ?? []).filter(
-    (t) => now - t < LOGIN_WINDOW_MS
-  );
-  if (recent.length >= LOGIN_MAX_ATTEMPTS) {
-    loginAttempts.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  loginAttempts.set(ip, recent);
-  return false;
-}
+import { checkRateLimit } from "@/lib/rate-limit";
+import { isSameOriginRequest } from "@/lib/validation";
 
 export async function POST(request: NextRequest) {
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "local-client";
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+  }
 
-  if (isLoginRateLimited(ip)) {
+  const rl = await checkRateLimit(request, {
+    namespace: "admin-login",
+    windowMs: 15 * 60_000,
+    maxRequests: 10,
+  });
+
+  if (!rl.allowed) {
     return NextResponse.json(
       { error: "Too many login attempts. Please wait 15 minutes." },
       { status: 429 }

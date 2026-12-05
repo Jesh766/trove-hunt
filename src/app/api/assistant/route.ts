@@ -1,34 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { AssistantMessage, runTroveAssistant } from "@/lib/ai-assistant";
-
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX_REQUESTS = 25;
-const ipRequests = new Map<string, number[]>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const timestamps = (ipRequests.get(ip) ?? []).filter(
-    (t) => now - t < RATE_LIMIT_WINDOW_MS
-  );
-  if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
-    ipRequests.set(ip, timestamps);
-    return true;
-  }
-  timestamps.push(now);
-  ipRequests.set(ip, timestamps);
-  return false;
-}
+import { checkRateLimit } from "@/lib/rate-limit";
 
 function sanitizeText(input: string): string {
   return input.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, 500);
 }
 
 export async function POST(request: NextRequest) {
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "local-client";
+  const rl = await checkRateLimit(request, {
+    namespace: "trove-ai",
+    windowMs: 60_000,
+    maxRequests: 25,
+  });
 
-  if (isRateLimited(ip)) {
+  if (!rl.allowed) {
     return NextResponse.json(
       { error: "Too many requests. Please wait a moment and try again." },
       { status: 429 }

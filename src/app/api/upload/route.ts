@@ -2,17 +2,16 @@ import { promises as fs } from "fs";
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { detectImageMagicBytes, isSameOriginRequest } from "@/lib/validation";
 
-const ALLOWED_TYPES = new Set([
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/svg+xml",
-]);
-
+const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 
 export async function POST(request: NextRequest) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+  }
+
   const authenticated = await isAdminAuthenticated();
   if (!authenticated) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -28,7 +27,10 @@ export async function POST(request: NextRequest) {
 
     if (!ALLOWED_TYPES.has(file.type)) {
       return NextResponse.json(
-        { error: "Unsupported file type. Use JPG, PNG, WebP, or SVG." },
+        {
+          error:
+            "Unsupported file type. Only JPG, PNG, and WebP images are permitted (SVG uploads are disabled for security).",
+        },
         { status: 400 }
       );
     }
@@ -40,14 +42,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
-    const safeExt = ext.replace(/[^a-z0-9]/g, "") || "jpg";
-    const filename = `product-${Date.now()}.${safeExt}`;
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const signature = detectImageMagicBytes(buffer);
+    if (!signature.valid || !signature.ext) {
+      return NextResponse.json(
+        { error: "File contents do not match a valid JPG, PNG, or WebP signature." },
+        { status: 400 }
+      );
+    }
 
+    const filename = `product-${Date.now()}.${signature.ext}`;
     const uploadDir = path.join(process.cwd(), "public", "uploads");
     await fs.mkdir(uploadDir, { recursive: true });
-
-    const buffer = Buffer.from(await file.arrayBuffer());
     await fs.writeFile(path.join(uploadDir, filename), buffer);
 
     return NextResponse.json({ url: `/uploads/${filename}` }, { status: 201 });

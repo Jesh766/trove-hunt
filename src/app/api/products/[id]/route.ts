@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { deleteProduct, updateProduct } from "@/lib/products-store";
+import {
+  isSameOriginRequest,
+  isValidAmazonInUrl,
+  isValidCategorySlug,
+  isValidImageUrl,
+  isValidOptionalHttpsUrl,
+  isValidVerificationStatus,
+} from "@/lib/validation";
 import { ProductInput } from "@/types/product";
 
 interface RouteContext {
@@ -28,8 +36,6 @@ const ALLOWED_PATCH_KEYS: (keyof ProductInput)[] = [
   "originalPrice",
   "currency",
   "availability",
-  "rating",
-  "reviewCount",
   "isFeatured",
   "isTrending",
   "isViral",
@@ -37,9 +43,14 @@ const ALLOWED_PATCH_KEYS: (keyof ProductInput)[] = [
   "isBudgetFind",
   "lastVerified",
   "verificationStatus",
+  "verificationSource",
 ];
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+  }
+
   const authenticated = await isAdminAuthenticated();
   if (!authenticated) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -48,8 +59,45 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
   try {
     const { id } = await context.params;
     const rawBody = (await request.json()) as Record<string, unknown>;
-    const sanitized: Partial<ProductInput> = {};
 
+    if ("category" in rawBody && !isValidCategorySlug(rawBody.category)) {
+      return NextResponse.json({ error: "Invalid category." }, { status: 400 });
+    }
+    if (
+      "amazonProductUrl" in rawBody &&
+      !isValidAmazonInUrl(rawBody.amazonProductUrl)
+    ) {
+      return NextResponse.json(
+        { error: "amazonProductUrl must be a valid amazon.in URL." },
+        { status: 400 }
+      );
+    }
+    if (
+      "affiliateUrl" in rawBody &&
+      !isValidOptionalHttpsUrl(rawBody.affiliateUrl)
+    ) {
+      return NextResponse.json(
+        { error: "affiliateUrl must be a valid https:// URL." },
+        { status: 400 }
+      );
+    }
+    if ("imageUrl" in rawBody && !isValidImageUrl(rawBody.imageUrl)) {
+      return NextResponse.json(
+        { error: "imageUrl must be a local /uploads/ path or https:// URL." },
+        { status: 400 }
+      );
+    }
+    if (
+      "verificationStatus" in rawBody &&
+      !isValidVerificationStatus(rawBody.verificationStatus)
+    ) {
+      return NextResponse.json(
+        { error: "Invalid verificationStatus." },
+        { status: 400 }
+      );
+    }
+
+    const sanitized: Partial<ProductInput> = {};
     for (const key of ALLOWED_PATCH_KEYS) {
       if (key in rawBody) {
         (sanitized as Record<string, unknown>)[key] = rawBody[key];
@@ -57,7 +105,6 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     }
 
     const updated = await updateProduct(id, sanitized);
-
     if (!updated) {
       return NextResponse.json({ error: "Product not found." }, { status: 404 });
     }
@@ -71,7 +118,11 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
   }
 }
 
-export async function DELETE(_request: NextRequest, context: RouteContext) {
+export async function DELETE(request: NextRequest, context: RouteContext) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+  }
+
   const authenticated = await isAdminAuthenticated();
   if (!authenticated) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

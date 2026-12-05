@@ -51,6 +51,7 @@ export interface Product {
   dateAdded: string;
   lastVerified: string | null;
   verificationStatus: VerificationStatus;
+  verificationSource?: string | null;
 }
 
 export type ProductInput = Omit<Product, "id" | "dateAdded">;

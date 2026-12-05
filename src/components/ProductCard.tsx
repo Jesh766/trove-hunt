@@ -61,6 +61,16 @@ export function ProductCard({ product }: ProductCardProps) {
             </span>
           )}
         </div>
+
+        {/* Top-right Verification Label */}
+        {product.verificationStatus === "unverified" && (
+          <span
+            title="Product details awaiting manual check"
+            className="absolute top-3 right-3 rounded-full bg-surface/90 backdrop-blur-sm border border-hairline px-2.5 py-0.5 text-[10px] font-medium text-ink-muted"
+          >
+            Unverified
+          </span>
+        )}
       </Link>
 
       {/* Content */}
