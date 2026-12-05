@@ -3,7 +3,7 @@
 import { useState, FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, Search, X, ArrowUpRight } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export function Navbar() {
@@ -70,14 +70,6 @@ export function Navbar() {
               <Search className="w-4 h-4" />
               <span className="hidden sm:inline text-xs font-medium">Search finds</span>
             </button>
-
-            <Link
-              href="/discover?filter=trending"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-dark px-4 py-1.5 text-xs font-medium text-canvas hover:bg-accent transition-colors"
-            >
-              <span>Trending</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
 
             <button
               type="button"
